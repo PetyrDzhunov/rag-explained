@@ -1,0 +1,10 @@
+[
+ "Why combine keyword search with vector search instead of relying on one of them?",
+ "My chatbot knows nothing about recent events. How can I get correct answers out of it anyway?",
+ "How can I shrink each number in my embeddings down to a single byte?",
+ "Why does the end of my long document seem to have no effect on its vector?",
+ "NDCG@k definition",
+ "Old news articles keep outranking fresh ones. How can recency count toward the ordering?",
+ "How does making the RRF rank constant small or large change the ranking?",
+ "What is the best recipe for banana bread?"
+]

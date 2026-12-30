@@ -9,10 +9,13 @@ const draft = JSON.parse(readFileSync('data/questions.draft.json', 'utf8')) as D
 
 const questions = draft.map((d, i): Question => ({
   id: `q${String(i + 1).padStart(3, '0')}`, text: d.text, kind: d.kind,
-  answers: d.answers.map(({ article, quote }): Answer => {
-    const start = articles.get(article)?.text.indexOf(quote) ?? -1
-    if (start < 0 || quote.includes('\n')) throw new Error(`Quote not found in ${article}: ${quote}`)
-    return { article, start, end: start + quote.length, text: quote }
+  answers: d.answers.flatMap(({ article, quote }): Answer[] => {
+    const text = articles.get(article)?.text ?? ''
+    const found: Answer[] = []
+    // Some articles repeat a passage word for word. Every copy is a right answer.
+    for (let at = text.indexOf(quote); at >= 0; at = text.indexOf(quote, at + 1)) found.push({ article, start: at, end: at + quote.length, text: quote })
+    if (!found.length || quote.includes('\n')) throw new Error(`Quote not found in ${article}: ${quote}`)
+    return found
   }),
 }))
 // Shuffle once with a fixed seed, so the first 40 (tuning) and the rest (reporting) are mixed alike.

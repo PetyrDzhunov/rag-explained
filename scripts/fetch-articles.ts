@@ -7,11 +7,15 @@ import type { Article } from '../src/core/types.ts'
 
 interface Source { repo: string; license: string; commit: string; prefix: string; project: string; titles?: Record<string, string>; files: string[] }
 
-function clean(raw: string): { title: string; paragraphs: string[] } {
+function clean(raw: string, rst: boolean): { title: string; paragraphs: string[] } {
   let t = raw.replace(/\r/g, '')
   const front = /^---\n([\s\S]*?)\n---\n/.exec(t)
   let title = front ? (/^title:\s*(.+)$/m.exec(front[1])?.[1] ?? '').replace(/^["']|["']$/g, '').trim() : ''
   if (front) t = t.slice(front[0].length)
+  // In reStructuredText a line ending in "::" starts an indented literal block.
+  if (rst) t = t.replace(/^(.*)::[ \t]*\n(?:[ \t]*\n)+(?:[ \t]+\S.*\n?|[ \t]*\n)+/gm, (all, lead: string) => (/^\s*\.\. /.test(lead) ? all : `${lead}${lead.trim() ? ':' : ''}\n\n`))
+  // Printed output in Markdown: a run of lines indented by four spaces after a blank line, outside lists.
+  else t = t.replace(/(?<=\n[ \t]*\n)(?: {4,}(?![-*+]|\d+[.)]).*\n)+/g, (block) => (/[[\]{}=]|\bINFO\b|%\|/.test(block) ? '\n' : block))
   t = t
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/^[ \t]*(```|~~~)[\s\S]*?^[ \t]*\1[ \t]*$/gm, '\n\n')
@@ -24,6 +28,8 @@ function clean(raw: string): { title: string; paragraphs: string[] } {
     .replace(/^[ \t]*\{:[^\n]*\}[ \t]*$/gm, '').replace(/\{:[^}]*\}/g, '')
     .replace(/\{%[\s\S]*?%\}/g, '').replace(/\{\{[\s\S]*?\}\}/g, '')
     .replace(/^[ \t]*\|.*$/gm, '')
+    // Inline maths keeps its symbols; displayed formulas are dropped.
+    .replace(/\$\$([^$\n]{1,60})\$\$/g, (_, m: string) => m.replace(/\\(?:text|mathrm|operatorname)\{([^}]*)\}/g, '$1').replace(/\\([a-z]+)/g, '$1').replace(/[{}]/g, ''))
     .replace(/\$\$[\s\S]*?\$\$/g, '\n\n')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '').replace(/\[([^\]]*)\]\((?:[^()]|\([^)]*\))*\)/g, '$1')
     .replace(/<\/?[a-zA-Z][^>\n]*>/g, '').replace(/\*\*|__(?=\S)|(?<=\S)__/g, '').replace(/`/g, '')
@@ -41,7 +47,7 @@ function clean(raw: string): { title: string; paragraphs: string[] } {
     let p = line.replace(/^\s*(?:[-*+]|\d+[.)])\s+/gm, '').replace(/^>\s?/gm, '')
     if (isList) p = p.split('\n').map((l) => l.trim()).join(' ')
     // Tables, printed objects and code that escaped its fence are not prose.
-    if (/^[{[]|:-{2,}|\| *:|\bimport [A-Z]|'[a-z_]+': |[=(]\[/.test(p)) continue
+    if (/^[{[]|:-{2,}|\| *:|\bimport [A-Z]|'[a-z_]+': |[=(]\[|\bprint\(|\[(?:DEBUG|INFO)\]|\d%\||\b(?:DEBUG|INFO):/.test(p)) continue
     p = p.replace(/(?<![\w])_([^_\n]+)_(?!\w)/g, '$1').replace(/(\d)-{2,3}(\d)/g, '$1 to $2').replace(/\s*-{2,3}\s*/g, ', ').replace(/:{2,}/g, ':').replace(/\s+/g, ' ').trim()
     // A line ending in ":" introduces the list that follows; keep them together.
     if (/:$/.test(p) && p.split(' ').length < 45) { intro = intro ? `${intro} ${p}` : p; continue }
@@ -61,7 +67,7 @@ for (const s of sources) {
   const got = await Promise.all(s.files.map(async (file) => {
     const res = await fetch(`https://raw.githubusercontent.com/${s.repo}/${s.commit}/${file}`)
     if (!res.ok) throw new Error(`${s.repo}/${file}: HTTP ${res.status}`)
-    const { title, paragraphs } = clean(await res.text())
+    const { title, paragraphs } = clean(await res.text(), file.endsWith('.rst'))
     const id = `${s.prefix}-${file.replace(/\.(md|rst)$/, '').replace(/^(site\/en|docs|examples)\//, '').replace(/\/(README|index)$/, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-/, '').toLowerCase()}`
     return { id, title: s.titles?.[file] ?? (title || id), text: paragraphs.join('\n\n'), project: s.project, url: `https://github.com/${s.repo}/blob/${s.commit}/${file}` }
   }))

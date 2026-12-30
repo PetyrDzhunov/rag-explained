@@ -12,6 +12,7 @@ export function words(text: string): string[] {
 
 /** A deliberately tiny stemmer: folds plurals only, so "engines" matches "engine". */
 export function stem(word: string): string {
+  if (/^(?:api|cpu|gpu|tpu|cache)s$/.test(word)) return word.slice(0, -1)
   if (word.length < 4 || !word.endsWith('s') || /(ss|us|is)$/.test(word)) return word
   if (word.endsWith('ies') && word.length > 4) return word.slice(0, -3) + 'y'
   if (/(ches|shes|xes|sses)$/.test(word)) return word.slice(0, -2)

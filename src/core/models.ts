@@ -9,6 +9,9 @@ export const EMBEDDERS = {
   minilm: { id: 'Xenova/all-MiniLM-L6-v2', queryPrefix: '', pooling: 'mean' },
 } as const satisfies Record<string, EmbeddingModel>
 
+/** The embedding model the page uses. Chosen on the tuning questions, see `npm run eval`. */
+export const SHIPPED_EMBEDDER: keyof typeof EMBEDDERS = 'bge'
+
 export const RERANKER = 'Xenova/ms-marco-MiniLM-L-6-v2'
 
 export interface Progress { file: string; loaded: number; total: number }

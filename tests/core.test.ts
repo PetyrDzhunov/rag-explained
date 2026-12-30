@@ -10,7 +10,7 @@ describe('tokenize', () => {
   it('drops stop words, folds case, accents and plurals', () => {
     expect(terms('What are the Steam Engines of Curaçao?')).toEqual(['steam', 'engine', 'curacao'])
   })
-  it.each([['cities', 'city'], ['boxes', 'box'], ['class', 'class'], ['virus', 'virus'], ['gas', 'gas'], ['engines', 'engine']])('stems %s to %s', (a, b) => expect(stem(a)).toBe(b))
+  it.each([['cities', 'city'], ['boxes', 'box'], ['class', 'class'], ['virus', 'virus'], ['gas', 'gas'], ['engines', 'engine'], ['gpus', 'gpu'], ['caches', 'cache'], ['matches', 'match']])('stems %s to %s', (a, b) => expect(stem(a)).toBe(b))
 })
 
 describe('chunk', () => {
@@ -19,6 +19,7 @@ describe('chunk', () => {
   it('splits sentences without breaking on initials or titles', () => {
     expect(sentences(text).map((s) => text.slice(s.start, s.end))).toEqual(['Dr. Smith met J. Doe in 1900.', 'They spoke!', 'Was it long?', 'No.', 'Second paragraph here.', 'It ends.'])
   })
+  it.each(['Tree of Thoughts (Yao et al. 2023) extends CoT.', 'Held between 4:00 and 6:00 p.m. Eastern Time.', 'A book on Danish history by J.I. Pontanus.'])('keeps "%s" whole', (s) => expect(sentences(s)).toHaveLength(1))
   it('keeps offsets that point back at the article', () => {
     for (const c of chunkArticle(article, { maxWords: 6, overlapSentences: 1 })) expect(text.slice(c.start, c.end)).toBe(c.text)
   })
@@ -43,7 +44,13 @@ describe('bm25', () => {
     expect(bm.explain('cat dog', top.id).reduce((s, t) => s + t.score, 0)).toBeCloseTo(top.score, 10)
   })
   it('returns nothing for unknown words', () => expect(bm.search('quasar', 5)).toEqual([]))
-  it('matches a hand-computed score', () => {
+  it('matches a hand-computed score with repeats and unequal lengths', () => {
+    // N = 2, lengths 4 and 2, average 3. "cat" has df = 1, tf = 2 in the first passage.
+    const idf = Math.log(1 + 1.5 / 1.5)
+    const norm = 1.2 * (1 - 0.75 + (0.75 * 4) / 3)
+    expect(new Bm25(['cat cat dog fish', 'dog bird']).search('cat', 1)[0].score).toBeCloseTo((idf * 2 * 2.2) / (2 + norm), 10)
+  })
+  it('gives a lone word its idf', () => {
     // one doc of length 1, N=1, df=1, tf=1: idf = ln(1 + 0.5/1.5); length norm = 1 => weight = idf
     expect(new Bm25(['cat']).search('cat', 1)[0].score).toBeCloseTo(Math.log(4 / 3), 10)
   })

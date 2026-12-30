@@ -1058,16 +1058,6 @@
   ]
  },
  {
-  "text": "all-MiniLM-L6-v2 max_seq_length",
-  "kind": "keyword",
-  "answers": [
-   {
-    "article": "st-sentence-transformer-applications-computing-embeddings",
-    "quote": "print(\"Max Sequence Length:\", model.max_seq_length) # => Max Sequence Length: 256"
-   }
-  ]
- },
- {
   "text": "ColBERT MaxSim operator scoring",
   "kind": "keyword",
   "answers": [
@@ -1452,10 +1442,6 @@
    {
     "article": "mv-userguide-schema-analyzer-choose-the-right-analyzer-for-your-use-case",
     "quote": "Choosing the wrong analyzer can make relevant documents unsearchable or return irrelevant results."
-   },
-   {
-    "article": "mv-userguide-schema-analyzer-choose-the-right-analyzer-for-your-use-case",
-    "quote": "Analyzers directly impact BM25-based full text search through sparse vector generation. Use the same analyzer for both indexing and querying to ensure consistent tokenization."
    }
   ]
  },

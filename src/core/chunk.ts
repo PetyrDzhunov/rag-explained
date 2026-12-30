@@ -28,7 +28,7 @@ export function sentences(text: string): Span[] {
     const end = m.index + m[0].length
     if (!m[0].includes('\n\n')) {
       const before = text.slice(Math.max(start, m.index - 12), m.index)
-      if (m[0][0] === '.' && /(?:^|[\s(])(?:\p{Lu}|Mr|Mrs|Ms|Dr|St|Jr|Sr|No|vs|c|ca|approx|e\.g|i\.e|U\.S|Prof|Gen|Lt|Col)$/u.test(before)) continue
+      if (m[0][0] === '.' && /(?:^|[\s(])(?:(?:\p{Lu}\.)*\p{Lu}|al|[ap]\.m|Mr|Mrs|Ms|Dr|St|Jr|Sr|No|vs|c|ca|approx|e\.g|i\.e|U\.S|Prof|Gen|Lt|Col)$/u.test(before)) continue
     }
     push(end)
   }
