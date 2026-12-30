@@ -34,6 +34,7 @@ The models come from their own host's CDN, so the site stays inside the free ban
 | Rank fusion, k = 60 | Weighted scores | No scales to calibrate, common default | Ignores how confident a score was |
 | Re-rank 20 | Re-rank 50 | Under 2 seconds on a laptop | Misses what sits below place 20 |
 | Chunks of up to 120 words, one repeated sentence | Other sizes | Tuning showed no clear winner, and four chunks make a short prompt | Long arguments get split |
+| Index the passage only | Add the article title | The title did not help on the tuning questions | Some passages lack context |
 | Quote by default, Claude optional | Always generate | Works without a key, cannot invent | Cannot combine passages |
 
 ## Trust and privacy

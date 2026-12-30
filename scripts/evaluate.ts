@@ -4,10 +4,10 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs'
 import { Bm25 } from '../src/core/bm25.ts'
-import { DEFAULT_CHUNKING, chunkCorpus, indexText } from '../src/core/chunk.ts'
+import { DEFAULT_CHUNKING, chunkCorpus, indexText, withTitle } from '../src/core/chunk.ts'
 import type { ChunkOptions } from '../src/core/chunk.ts'
 import { rrf } from '../src/core/fusion.ts'
-import { bootstrap, hitAt, mean, ndcgAt, recallAt, reciprocalRank, relevantChunks } from '../src/core/metrics.ts'
+import { bootstrap, hitAt, mean, ndcgAt, recallAt, reciprocalRank, relevantChunks, rng } from '../src/core/metrics.ts'
 import { loadReranker } from '../src/core/models.ts'
 import { EMBEDDERS, RERANKER, SHIPPED_EMBEDDER, sigmoid } from '../src/core/models-info.ts'
 import { DEPTH } from '../src/core/settings.ts'
@@ -59,16 +59,16 @@ const cheap = (b: Built, q: Question, v: Float32Array) => {
   return { keyword, vector, hybrid: rrf([keyword, vector]).slice(0, DEPTH.retrieve) }
 }
 
-// 1. Tuning: which embedding model, chunk size and title prefix?
+// 1. Tuning: which embedding model, chunk size, and does adding the title help?
 const tuning: { label: string; group: string; chunks: number; set: string; keyword: number; vector: number; hybrid: number }[] = []
 for (const key of ['own', 'squad'] as const) {
   const set = sets[key]
   const trials: [string, string, EmbedderName, ChunkOptions, ((c: Chunk) => string)?][] = [
     ...[40, 80, 120, 200].map((maxWords) => ['size', `${maxWords} words`, SHIPPED_EMBEDDER, { ...DEFAULT_CHUNKING, maxWords }] as [string, string, EmbedderName, ChunkOptions]),
-    ['title', 'without title', SHIPPED_EMBEDDER, DEFAULT_CHUNKING, (c) => c.text],
+    ['title', 'title added', SHIPPED_EMBEDDER, DEFAULT_CHUNKING, withTitle],
     ['model', 'other model', SHIPPED_EMBEDDER === 'bge' ? 'minilm' : 'bge', DEFAULT_CHUNKING],
   ]
-  for (const [group, label, model, chunking, text] of key === 'squad' ? trials.filter((t) => t[1] === '120 words' || t[0] === 'model') : trials) {
+  for (const [group, label, model, chunking, text] of key === 'squad' ? trials.filter((t) => t[1] === '120 words' || t[0] !== 'size') : trials) {
     const b = await build(set, model, chunking, text)
     const vs = await queryVectors(model, set.tune)
     const m = { keyword: [] as number[], vector: [] as number[], hybrid: [] as number[] }
@@ -119,6 +119,15 @@ const overlap = mean(probes.map((v) => {
   return exact.filter((id) => small.has(id)).length / 10
 }))
 
+// What does an ordinary cosine look like? Random pairs of passages from different articles.
+const next = rng(5)
+const pairs: number[] = []
+while (pairs.length < 5000) {
+  const [a, b] = [0, 0].map(() => Math.floor(next() * ownBuilt.chunks.length))
+  if (ownBuilt.chunks[a].article !== ownBuilt.chunks[b].article) pairs.push(dot(ownBuilt.floats[a], ownBuilt.floats[b]))
+}
+const randomCosine = pairs.sort((a, b) => a - b)[2500]
+
 // 4. Knowing when there is no answer: SQuAD questions have none in our articles.
 const engine = { chunks: ownBuilt.chunks, bm25: ownBuilt.bm25, vectors: ownBuilt.vectors, embedder: await embedder(SHIPPED_EMBEDDER), reranker }
 const top = async (qs: Question[]) => { const out: number[] = []; for (const q of qs) out.push((await retrieve(q.text, engine)).reranked[0]?.score ?? -20); return out }
@@ -150,6 +159,6 @@ for (const text of wanted) {
 writeFileSync('public/data/examples.json', JSON.stringify(examples))
 writeFileSync('public/data/results.json', JSON.stringify({
   settings: { embedder: EMBEDDERS[SHIPPED_EMBEDDER].id, reranker: RERANKER, chunking: DEFAULT_CHUNKING, depth: DEPTH, tuneQuestions: { own: sets.own.tune.length, squad: sets.squad.tune.length } },
-  tuning, test, int8Overlap: round(overlap), refusal,
+  tuning, test, int8Overlap: round(overlap), randomCosine: round(randomCosine), refusal,
 }, null, 1))
 log('done')

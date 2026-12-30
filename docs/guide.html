@@ -55,14 +55,15 @@ svg{display:block;width:100%;margin:4mm 0 2mm} figure{margin:0 0 4mm;break-insid
 <p>An embedding turns a whole passage into one point. If the passage covers five topics, the point lands somewhere in the middle and is close to none of them. If the passage is a single short sentence, “it doubles the speed” no longer says what “it” is.</p>
 <p>So articles are cut into chunks. Ours follow four rules:</p>
 <ul><li>Keep whole sentences.</li><li>Never cross a paragraph, because a paragraph break is the author saying “new idea”.</li><li>Use at most {{maxWords}} words.</li><li>Repeat one sentence between neighbours, so that a fact on the border survives.</li></ul>
-<p>Before indexing, each chunk gets its article’s title in front. That returns a little of the context it lost.</p>
+<p>A common trick is to put the article’s title in front of each chunk, to give back some lost context. We tried it. On our tuning questions it didn’t help, so we left it out. That is what tuning questions are for.</p>
 <div class="k"><b>A detail that pays off.</b> Every chunk remembers its start and end position in the article. The test answers are stored as positions too. So we can change the chunk size and re-measure without labelling anything again.</div>
 
-<h2 class="flow">4. Embeddings and vector search</h2>
+<h2>4. Embeddings and vector search</h2>
 <p>An embedding model reads text and returns a list of numbers, here {{dim}}. The numbers have no names, but texts with similar meaning get similar lists. The model learned this from many pairs of texts that belong together, by pulling matching pairs closer and pushing others apart.</p>
 <p>That is why “How do I shrink my vectors?” can find a passage about quantization without sharing a word with it.</p>
 <h3>Cosine similarity</h3>
-<p>To compare two vectors we look at the angle between them. The same direction gives 1, unrelated directions give about 0. In two dimensions, a = (1, 0) and b = (0.6, 0.8) give 1 × 0.6 + 0 × 0.8 = 0.6. With {{dim}} dimensions the sum is only longer.</p>
+<p>To compare two vectors we look at the angle between them. The same direction gives 1, and a right angle gives 0. In two dimensions, a = (1, 0) and b = (0.6, 0.8) give 1 × 0.6 + 0 × 0.8 = 0.6. With {{dim}} dimensions the sum is only longer.</p>
+<p>Don’t read a cosine as a percentage. This model squeezes its scores into a narrow band: two random passages from different articles already score {{cosine}} here. Only the order matters, not the number.</p>
 <h3>Smaller vectors</h3>
 <p>Each number normally takes four bytes. We store it in one, by rounding to a whole number from −127 to 127. The whole index is {{kb}} kB. The price is small: on average {{int8}} of the ten nearest neighbours stay the same.</p>
 <h3>Exact or approximate?</h3>
@@ -112,7 +113,7 @@ svg{display:block;width:100%;margin:4mm 0 2mm} figure{margin:0 0 4mm;break-insid
 <h3>MRR by kind of question, on our articles</h3>
 <table><thead><tr><th>Question</th><th>Count</th><th>Keyword</th><th>Vector</th><th>Merged</th><th>Merged, re-ranked</th></tr></thead><tbody>{{kinds}}</tbody></table>
 <h3>How to read this</h3>
-<ul><li><b>Re-ranking is the step that clearly pays,</b> on both sets. The right passage comes first {{ownFull}} of the time with the full pipeline against {{ownKw}} with keywords alone, and {{squadFull}} against {{squadKw}} on SQuAD.</li><li><b>Merging alone is not a clear win over keyword search.</b> On both sets the difference could be chance. Its value is in the shortlist it hands to the re-ranker.</li><li><b>Keyword search is hard to beat on SQuAD,</b> because the people who wrote the questions were looking at the passage and reused its words.</li><li><b>Questions in other words are still the weak spot.</b> They are also the most realistic ones.</li></ul>
+<ul><li><b>Re-ranking is the step that pays on both sets.</b> The right passage comes first {{ownFull}} of the time with the full pipeline against {{ownKw}} with keywords alone, and {{squadFull}} against {{squadKw}} on SQuAD.</li><li><b>Merging helps where the two searches disagree.</b> On our articles it beats keyword search by more than chance. On SQuAD it doesn’t, because keyword search is already strong there.</li><li><b>Re-ranking isn’t free of losses.</b> On our few questions that name an exact term, it scored slightly lower than merging alone.</li><li><b>Keyword search is hard to beat on SQuAD,</b> because the people who wrote the questions were looking at the passage and reused its words.</li><li><b>Questions in other words are still the weak spot.</b> They are also the most realistic ones.</li></ul>
 <h3>What these numbers do not say</h3>
 <p>Our own set is small, so its intervals are wide. Its questions came from a model reading the same articles, and a passage may be right without being labelled. We measured finding passages, not the quality of written answers.</p>
 

@@ -68,12 +68,12 @@ function Page({ corpus, examples, results }: { corpus: Corpus; examples: Example
         <h2>How it works, step by step</h2>
         <Step title="Cut the articles into chunks" text={<>
           <p>A search result should be a passage, not a 20-page document. Chunk size is a trade-off. In a long chunk several ideas blur together. In a short one, “it doubles the speed” loses what “it” was.</p>
-          <p>We keep whole sentences, never cross a paragraph, and repeat a sentence between neighbours so that a fact on the border survives. Each chunk also carries its article’s title.</p></>}>
+          <p>We keep whole sentences, never cross a paragraph, and repeat a sentence between neighbours so that a fact on the border survives. We also tried putting the article’s title in front of each chunk, a common trick. It didn’t help on our tuning questions, so we left it out.</p></>}>
           <Chunking text={corpus.sample} chosen={chunking} />
         </Step>
         <Step title="Turn meaning into numbers" text={<>
           <p>An embedding model reads a passage and returns {corpus.vectors.dim} numbers: its position in a space of meaning. It learned from many pairs of matching texts to place similar meanings close together.</p>
-          <p>To search, we embed the question too and take the passages whose direction is closest, called cosine similarity. Each number is stored in one byte instead of four. That makes the index four times smaller and keeps {Math.round(results.int8Overlap * 100)}% of the ten nearest neighbours.</p></>}>
+          <p>To search, we embed the question too and take the passages whose direction is closest, called cosine similarity. Even unrelated passages score around {results.randomCosine.toFixed(1)} here, so the order counts, not the number. Each number is stored in one byte instead of four. That makes the index four times smaller and keeps {Math.round(results.int8Overlap * 100)}% of the ten nearest neighbours.</p></>}>
           <EmbeddingMap corpus={corpus} selected={dot} onSelect={setDot} />
         </Step>
         <Step title="Search by words as well" text={<>

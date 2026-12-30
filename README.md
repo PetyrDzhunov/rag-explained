@@ -11,7 +11,7 @@ Ask a question and watch how a retrieval-augmented generation (RAG) system finds
 - **The whole pipeline, visible.** A line follows each passage from one ranking to the next. Select a passage to see why it landed there.
 - **Each idea as something to play with.** Change the chunk size, explore the map of embeddings, move the fusion constant, mark results as right or wrong and watch the metrics change.
 - **Measured, not claimed.** Two labelled question sets, separate tuning and test questions, and confidence intervals.
-- **It can say "I don't know".** Off-topic questions are refused instead of answered badly.
+- **It can say "I don't know".** Most off-topic questions (92% in our test) are refused instead of answered badly.
 
 ## Results
 
@@ -19,12 +19,12 @@ How often the right passage comes first (Hit@1), and MRR, on questions that were
 
 | Pipeline | Our articles, Hit@1 | MRR | SQuAD, Hit@1 | MRR |
 |---|---|---|---|---|
-| Keyword search (BM25) | 46% | 0.51 | 78% | 0.85 |
-| Vector search | 39% | 0.50 | 64% | 0.74 |
-| Both, merged by rank | 45% | 0.53 | 76% | 0.84 |
-| **Merged, then re-ranked** | 56% | 0.64 | 90% | 0.94 |
+| Keyword search (BM25) | 45% | 0.50 | 77% | 0.84 |
+| Vector search | 42% | 0.51 | 67% | 0.77 |
+| Both, merged by rank | 46% | 0.56 | 77% | 0.85 |
+| **Merged, then re-ranked** | 55% | 0.62 | 88% | 0.92 |
 
-Re-ranking is a clear gain on both sets. Merging alone is not clearly better than keyword search, and questions that avoid the articles' own words are still the weak spot. The page and the guide show the intervals and explain why.
+Re-ranking improves MRR on both sets, by more than chance would explain. Merging beats keyword search on our articles but not measurably on SQuAD. Questions that avoid the articles' own words are still the weak spot. The page and the guide show the intervals and explain why.
 
 The 69 test questions about our articles were written by a Claude model, which never saw the search system. The 300 from SQuAD were written by people.
 

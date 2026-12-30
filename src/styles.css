@@ -171,6 +171,7 @@ tbody th { font-weight: 600; }
 
 /* Results */
 .seg { display: inline-flex; border: 1px solid var(--line-2); border-radius: 8px; overflow: hidden; }
+.seg button:focus-visible { outline-offset: -4px; }
 .seg button { border: 0; background: none; padding: 0.5rem 0.95rem; } .seg [aria-pressed='true'] { background: var(--ink); color: var(--bg); }
 .dots.fig { margin: 1rem 0 0.7rem; }
 .dot-row { display: grid; grid-template-columns: 11rem 1fr 11rem; gap: 1.2rem; align-items: center; min-height: 40px; }

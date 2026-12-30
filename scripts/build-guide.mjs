@@ -25,7 +25,7 @@ const values = {
   ownN: r.test.own.questions, squadN: r.test.squad.questions, squadChunks: r.test.squad.chunks.toLocaleString('en'), tuneOwn: r.settings.tuneQuestions.own, tuneSquad: r.settings.tuneQuestions.squad,
   allOwn: r.test.own.questions + r.settings.tuneQuestions.own,
   tableOwn: table('own'), tableSquad: table('squad'), gainsOwn: gains('own'), gainsSquad: gains('squad'), kinds,
-  int8: pct(r.int8Overlap), kept: pct(r.refusal.keptAnswerable), refused: pct(r.refusal.refusedUnanswerable), refusedN: r.refusal.unanswerable, cutoff: r.refusal.threshold.toFixed(1),
+  cosine: `about ${r.randomCosine.toFixed(1)}`, int8: pct(r.int8Overlap), kept: pct(r.refusal.keptAnswerable), refused: pct(r.refusal.refusedUnanswerable), refusedN: r.refusal.unanswerable, cutoff: r.refusal.threshold.toFixed(1),
   ownKw: pct(r.test.own.pipelines.keyword.hit1.mean), ownFull: pct(r.test.own.pipelines['hybrid+rerank'].hit1.mean), squadKw: pct(r.test.squad.pipelines.keyword.hit1.mean), squadFull: pct(r.test.squad.pipelines['hybrid+rerank'].hit1.mean),
   exQ: ex.question, exKw: kw, exVec: vec, exFus: fus, exTitle: corpus.articles[corpus.chunks[win][0]].title, exKwPts: (1 / (60 + kw)).toFixed(4), exVecPts: (1 / (60 + vec)).toFixed(4), exSum: (1 / (60 + kw) + 1 / (60 + vec)).toFixed(4),
   exAnswer: corpus.chunks[ex.best.id][3].slice(ex.best.start, ex.best.end),

@@ -18,7 +18,7 @@ export type FromWorker =
   | { type: 'ready' }
   | { type: 'stage'; run: number; partial: Partial<Trace> }
   | { type: 'done'; run: number; trace: Trace }
-  | { type: 'error'; run: number; message: string }
+  | { type: 'error'; run: number; loading: boolean; message: string }
 
 const send = (m: FromWorker) => (self as unknown as DedicatedWorkerGlobalScope).postMessage(m)
 let engine: Promise<Engine> | undefined
@@ -47,16 +47,17 @@ let latest = 0
 self.onmessage = async ({ data }: MessageEvent<ToWorker>) => {
   const { run, question, base } = data
   latest = run
+  let loading = true
   try {
     engine ??= start(base)
     const e = await engine
+    loading = false
     if (run !== latest) return
     const trace = await retrieve(question, e, (partial) => send({ type: 'stage', run, partial }))
     if (run !== latest) return
     trace.best = await bestSentence(question, trace.reranked.slice(0, DEPTH.prompt), e)
     send({ type: 'done', run, trace })
   } catch (error) {
-    engine = undefined // allow a retry after a failed download
-    send({ type: 'error', run, message: error instanceof Error ? error.message : String(error) })
+    send({ type: 'error', run, loading, message: error instanceof Error ? error.message : String(error) })
   }
 }

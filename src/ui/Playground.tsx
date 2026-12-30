@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import type { FormEvent } from 'react'
 import { DEPTH } from '../core/settings.ts'
-import { buildPrompt } from '../core/prompt.ts'
+import { SYSTEM_PROMPT, buildPrompt } from '../core/prompt.ts'
 import type { Hit, Trace } from '../core/types.ts'
 import type { Corpus, Example, Results } from '../data.ts'
 import type { Status } from '../useEngine.ts'
@@ -63,7 +63,7 @@ export function Playground({ corpus, examples, results, trace, relevant, status,
               <p className="refusal"><strong>These articles don’t seem to cover that.</strong> Even the best passage scored below the cut-off, so the honest answer is “I don’t know”. A model that was handed these passages anyway might invent something.</p>
             ) : trace.best ? <BestSentence corpus={corpus} trace={trace} /> : <p className="muted">Finding the best sentence…</p>}
           {covered && top.length > 0 && <ClaudeAnswer key={trace.question} prompt={prompt} />}
-          {top.length > 0 && <details><summary>The exact prompt a language model receives</summary><pre>{prompt}</pre></details>}
+          {top.length > 0 && <details><summary>The exact prompt a language model receives</summary><pre><b>Instructions</b>{'\n'}{SYSTEM_PROMPT}{'\n\n'}<b>Message</b>{'\n'}{prompt}</pre></details>}
         </section>
         <Why corpus={corpus} trace={trace} id={selected} isGold={gold.has(selected)} cutoff={results.refusal.threshold} />
       </div>

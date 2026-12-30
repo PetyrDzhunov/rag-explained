@@ -74,5 +74,9 @@ export function chunkCorpus(articles: Article[], options: ChunkOptions): Chunk[]
   return all
 }
 
-/** What we actually index: the title gives a passage the context it lost when it was cut out of its article. */
-export const indexText = (c: Pick<Chunk, 'title' | 'text'>) => `${c.title}. ${c.text}`
+/**
+ * What we actually index. Putting the article title in front is a common trick to restore lost context.
+ * On our tuning questions it did not help, so only the passage itself is indexed.
+ */
+export const indexText = (c: Pick<Chunk, 'text'>) => c.text
+export const withTitle = (c: Pick<Chunk, 'title' | 'text'>) => `${c.title}. ${c.text}`

@@ -40,6 +40,8 @@ export interface Results {
   tuning: { set: string; group: string; label: string; chunks: number; keyword: number; vector: number; hybrid: number }[]
   test: Record<'own' | 'squad', { questions: number; chunks: number; pipelines: Record<string, Record<Metric, { mean: number; low: number; high: number }>>; byKind?: Record<string, Record<string, number>>; gain: { from: string; to: string; mrr: number; low: number; high: number }[] }>
   int8Overlap: number
+  /** Median cosine between random passages of different articles. */
+  randomCosine: number
   refusal: { threshold: number; keptAnswerable: number; refusedUnanswerable: number; answerable: number; unanswerable: number; scores: { answerable: number[]; unanswerable: number[] } }
 }
 export const loadResults = () => get('results.json').then((r) => r.json() as Promise<Results>)
