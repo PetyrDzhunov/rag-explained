@@ -1,0 +1,2032 @@
+[
+ {
+  "id": "q087",
+  "text": "Why are sparse embeddings considered more interpretable than dense ones?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "st-sparse-encoder-usage-usage",
+    "start": 216,
+    "end": 321,
+    "text": "Often more interpretable than dense embeddings, with non-zero dimensions corresponding to specific tokens"
+   },
+   {
+    "article": "st-sparse-encoder-applications-semantic-search",
+    "start": 3398,
+    "end": 3552,
+    "text": "Non-zero dimensions in sparse embeddings often correspond to specific tokens, allowing you to understand which tokens contributed to the similarity score."
+   }
+  ]
+ },
+ {
+  "id": "q046",
+  "text": "Can Chinese documents be found by typing the romanised pronunciation?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-userguide-schema-analyzer-choose-the-right-analyzer-for-your-use-case",
+    "start": 5520,
+    "end": 5681,
+    "text": "If users may search Chinese text by typing Pinyin, use a custom analyzer with the jieba tokenizer and the pinyin filter instead of the built-in chinese analyzer."
+   },
+   {
+    "article": "mv-userguide-schema-analyzer-analyzer-overview",
+    "start": 6672,
+    "end": 6772,
+    "text": "pinyin: Adds Pinyin token forms for Chinese tokens, enabling Pinyin-based matching for Chinese text."
+   }
+  ]
+ },
+ {
+  "id": "q056",
+  "text": "SEISMIC algorithm sparse_vector field",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-neural-sparse-ann",
+    "start": 211,
+    "end": 373,
+    "text": "neural sparse ANN search uses the Spilled Clustering of Inverted Lists with Summaries for Maximum Inner Product Search (SEISMIC) algorithm on sparse_vector fields"
+   }
+  ]
+ },
+ {
+  "id": "q063",
+  "text": "oversample_factor 2.0 meaning",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-vector-search-optimizing-storage-binary-quantization",
+    "start": 2781,
+    "end": 2890,
+    "text": "setting the oversample_factor to 2.0 will double the number of candidates considered during the ranking phase"
+   }
+  ]
+ },
+ {
+  "id": "q032",
+  "text": "How are text and pictures searched together, for instance typing words to find a photo?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "st-sentence-transformer-pretrained-models",
+    "start": 3780,
+    "end": 3909,
+    "text": "Sentence Transformers supports multimodal models that can embed text alongside images, audio, or video into a joint vector space."
+   },
+   {
+    "article": "os-vector-search-getting-started-concepts",
+    "start": 4053,
+    "end": 4254,
+    "text": "Multimodal search enables you to search across multiple types of data, such as text and images. It allows queries in one format (for example, text) to retrieve results in another (for example, images)."
+   },
+   {
+    "article": "st-sentence-transformer-pretrained-models",
+    "start": 4061,
+    "end": 4133,
+    "text": "Image-text models embed both images and text into the same vector space."
+   }
+  ]
+ },
+ {
+  "id": "q047",
+  "text": "Is there a kind of index where I don't need to pick the structure or settings myself?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-reference-glossary",
+    "start": 235,
+    "end": 352,
+    "text": "Milvus automatically decides the most appropriate index type and params for a specific field based on empirical data."
+   },
+   {
+    "article": "mv-userguide-schema-dense-vector",
+    "start": 4234,
+    "end": 4323,
+    "text": "AUTOINDEX is a special index type designed to smooth the learning curve of vector search."
+   },
+   {
+    "article": "mv-userguide-schema-binary-vector",
+    "start": 4467,
+    "end": 4556,
+    "text": "AUTOINDEX is a special index type designed to smooth the learning curve of vector search."
+   },
+   {
+    "article": "mv-aitools-index-selection",
+    "start": 508,
+    "end": 628,
+    "text": "AUTOINDEX is recommended for most use cases. Start with AUTOINDEX unless you have a specific reason to choose otherwise."
+   }
+  ]
+ },
+ {
+  "id": "q092",
+  "text": "Why can the same hybrid query give different RRF results when the number of shards changes?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-hybrid-search-rrf",
+    "start": 8583,
+    "end": 8780,
+    "text": "BM25 statistics are calculated per shard, so a keyword query clause can order documents differently depending on which shard holds each document. The k value in a knn query clause applies per shard"
+   }
+  ]
+ },
+ {
+  "id": "q007",
+  "text": "Can I have the model first make up a plausible reply and then use that made-up text to find real documents?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-tutorials-how-to-enhance-your-rag",
+    "start": 2829,
+    "end": 3106,
+    "text": "It leverages an LLM to craft a \"*Hypothetical Document*\" or a *fake* answer in response to a user query devoid of contextual information. This fake answer is then converted into vector embeddings and employed to query the most relevant document chunks within a vector database."
+   }
+  ]
+ },
+ {
+  "id": "q054",
+  "text": "index.max_result_window and max_clause_count limits on fusion window 1023",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-hybrid-search-fusion-mode",
+    "start": 6529,
+    "end": 6782,
+    "text": "The index.max_result_window setting (default 10000). When a request targets multiple indexes, the lowest value among them applies. One less than the indices.query.bool.max_clause_count setting. With the default value of 1024, the maximum window is 1023."
+   }
+  ]
+ },
+ {
+  "id": "q105",
+  "text": "How does generating likely questions for each chunk at indexing time improve retrieval?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "mv-tutorials-how-to-enhance-your-rag",
+    "start": 2458,
+    "end": 2639,
+    "text": "This methodology bypasses the cross-domain asymmetry problem in the vector search process by directly engaging in query-to-query searches, alleviating the burden on vector searches."
+   }
+  ]
+ },
+ {
+  "id": "q096",
+  "text": "Why does approximate nearest neighbor search sometimes miss relevant vectors?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "st-sentence-transformer-applications-semantic-search",
+    "start": 3567,
+    "end": 3614,
+    "text": "However, the results are not necessarily exact."
+   },
+   {
+    "article": "mv-reference",
+    "start": 1039,
+    "end": 1125,
+    "text": "ANNS improves retrieval efficiency by sacrificing accuracy within an acceptable range."
+   },
+   {
+    "article": "st-sentence-transformer-applications-semantic-search",
+    "start": 3799,
+    "end": 3922,
+    "text": "If you want the highest speed, you have a high chance of missing hits. If you want high recall, the search speed decreases."
+   }
+  ]
+ },
+ {
+  "id": "q072",
+  "text": "aio-max-nr io_setup() failed errno=11 DiskANN",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "mv-reference-disk-index",
+    "start": 1835,
+    "end": 1923,
+    "text": "The aio-max-nr parameter determines the maximum number of allowable concurrent requests."
+   },
+   {
+    "article": "mv-reference-disk-index",
+    "start": 1925,
+    "end": 1989,
+    "text": "The aio-max-nr defaults to 65535, you can set it up to 10485760."
+   }
+  ]
+ },
+ {
+  "id": "q091",
+  "text": "How does making the RRF rank constant small or large change the ranking?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-hybrid-search-rrf",
+    "start": 9698,
+    "end": 9959,
+    "text": "A small rank constant produces large gaps between consecutive ranks, concentrating influence in the first few results of each query clause. A large rank constant reduces those gaps, so that lower-ranked results carry nearly as much weight as top-ranked results."
+   }
+  ]
+ },
+ {
+  "id": "q075",
+  "text": "Weighted RRF Milvus 3.0.1 2.6.23 weights ignored",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "mv-userguide-embeddings-reranking-reranking-rrf-ranker",
+    "start": 3886,
+    "end": 4083,
+    "text": "Weighted RRF requires Milvus 3.0.1 or later, or Milvus 2.6.23 or later in the 2.6.x line. Earlier versions ignore the weights parameter without returning an error and rank results with classic RRF."
+   }
+  ]
+ },
+ {
+  "id": "q022",
+  "text": "Users type typos and vague words. How can the request be cleaned up before it actually runs?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "os-search-plugins-search-relevance-query-rewriting",
+    "start": 0,
+    "end": 282,
+    "text": "Query rewriting is the process of transforming or modifying a user query before it is executed. The goal of query rewriting is to improve search accuracy, relevance, or performance by addressing issues such as misspellings, synonyms, ambiguous terms, or inefficient query structure."
+   }
+  ]
+ },
+ {
+  "id": "q110",
+  "text": "Why should you not run MTEB evaluations during model training?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "st-sentence-transformer-usage-mteb-evaluation",
+    "start": 319,
+    "end": 414,
+    "text": "This is *not* designed for use during training, as this risks overfitting on public benchmarks."
+   }
+  ]
+ },
+ {
+  "id": "q042",
+  "text": "Can I keep different customers' data separated inside one database?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-about-overview",
+    "start": 8562,
+    "end": 8669,
+    "text": "Milvus supports multi-tenancy through isolation at database, collection, partition, or partition key level."
+   }
+  ]
+ },
+ {
+  "id": "q036",
+  "text": "Why does the end of my long document seem to have no effect on its vector?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "st-sentence-transformer-applications-computing-embeddings",
+    "start": 4140,
+    "end": 4211,
+    "text": "Longer texts will be truncated to the first model.max_seq_length tokens"
+   }
+  ]
+ },
+ {
+  "id": "q071",
+  "text": "Milvus insert size limit 1024 MB gRPC",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "mv-faq-product-faq",
+    "start": 2892,
+    "end": 2978,
+    "text": "An insert operation must not exceed 1,024 MB in size. This is a limit imposed by gRPC."
+   }
+  ]
+ },
+ {
+  "id": "q016",
+  "text": "How can I merge two ranked lists when their scores are on completely different scales?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-hybrid-search-rrf",
+    "start": 0,
+    "end": 159,
+    "text": "Reciprocal rank fusion (RRF) combines the results of multiple query clauses using each document's position in each result list rather than its relevance score."
+   },
+   {
+    "article": "mv-userguide-embeddings-reranking-reranking-rrf-ranker",
+    "start": 0,
+    "end": 207,
+    "text": "Reciprocal Rank Fusion (RRF) Ranker is a reranking strategy for hybrid search that balances results from multiple vector search paths based on their ranking positions rather than their raw similarity scores."
+   },
+   {
+    "article": "mv-userguide-embeddings-reranking-reranking-weighted-ranker",
+    "start": 1353,
+    "end": 1595,
+    "text": "Because the score ranges from different searches vary and cannot be directly compared, it is necessary to normalize the scores from each path of search. Typically, arctan function is applied to transform the scores into a range between [0, 1]"
+   },
+   {
+    "article": "os-vector-search-ai-search-hybrid-search-rrf",
+    "start": 433,
+    "end": 592,
+    "text": "A BM25 score of 12.4 and a vector similarity of 0.87 measure different quantities on different scales, but a rank of 1 identifies the top result in both lists."
+   },
+   {
+    "article": "os-vector-search-ai-search-hybrid-search-rrf",
+    "start": 313,
+    "end": 432,
+    "text": "Because RRF uses only ranks, the relevance scores produced by the individual query clauses never need to be comparable."
+   },
+   {
+    "article": "mv-userguide-embeddings-reranking-reranking-rrf-ranker",
+    "start": 840,
+    "end": 966,
+    "text": "If some search paths are more reliable than others but their raw scores are not comparable, you can still fuse results by rank"
+   }
+  ]
+ },
+ {
+  "id": "q017",
+  "text": "I trust the meaning-based matches more than the word-based ones. How do I give one side more say when blending them?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-hybrid-search-rrf",
+    "start": 10422,
+    "end": 10495,
+    "text": "To favor one clause over another, specify combination.parameters.weights."
+   },
+   {
+    "article": "mv-userguide-embeddings-reranking-reranking-weighted-ranker",
+    "start": 0,
+    "end": 140,
+    "text": "Weighted Ranker intelligently combines and prioritizes results from multiple search paths by assigning different importance weights to each."
+   },
+   {
+    "article": "mv-userguide-embeddings-reranking-reranking-rrf-ranker",
+    "start": 3196,
+    "end": 3283,
+    "text": "Set params.weights to give each search path a different influence on the fused ranking."
+   },
+   {
+    "article": "os-vector-search-ai-search-hybrid-search-fusion-mode",
+    "start": 3839,
+    "end": 3994,
+    "text": "To weight subqueries differently, add a weights array to the hybrid query, containing one weight for each subquery, in the same order as the queries array."
+   },
+   {
+    "article": "os-vector-search-ai-search-hybrid-search",
+    "start": 4437,
+    "end": 4555,
+    "text": "The weights array assigns a weight to each query clause, in the order in which the clauses appear in the hybrid query."
+   },
+   {
+    "article": "os-vector-search-ai-search-hybrid-search",
+    "start": 4656,
+    "end": 4788,
+    "text": "To use different weights for a particular request without changing the pipeline, specify a weights array in the hybrid query itself."
+   }
+  ]
+ },
+ {
+  "id": "q031",
+  "text": "Can I first search using only the start of each vector and then refine with the rest of it?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-tutorials-funnel-search-with-matryoshka",
+    "start": 1593,
+    "end": 1768,
+    "text": "We illustrate an algorithm called \"funnel search\" that allows us to perform similarity search over a small subset of our embedding dimensions without a drastic drop in recall."
+   },
+   {
+    "article": "mv-tutorials-funnel-search-with-matryoshka",
+    "start": 5505,
+    "end": 5687,
+    "text": "we can use the remainder of the embedding dimensions to rerank and prune our candidate list to recover retrieval performance without running any additional expensive vector searches."
+   }
+  ]
+ },
+ {
+  "id": "q051",
+  "text": "RRF rank_constant default value",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-hybrid-search-rrf",
+    "start": 9636,
+    "end": 9696,
+    "text": "Valid values are in the [1, 10000] range. The default is 60."
+   },
+   {
+    "article": "mv-userguide-embeddings-reranking-reranking-rrf-ranker",
+    "start": 2398,
+    "end": 2493,
+    "text": "The default value of this parameter is 60, and it can be adjusted within a range of (0, 16384)."
+   },
+   {
+    "article": "os-vector-search-ai-search-hybrid-search-fusion-mode",
+    "start": 2190,
+    "end": 2259,
+    "text": "The following request sets the rank constant to 60, the default value"
+   },
+   {
+    "article": "mv-userguide-embeddings-reranking-reranking-rrf-ranker",
+    "start": 1595,
+    "end": 1644,
+    "text": "*k* is a smoothing parameter typically set at 60."
+   }
+  ]
+ },
+ {
+  "id": "q018",
+  "text": "I don't have people to label which results are good. Can a language model do the grading for me?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "os-search-plugins-search-relevance-judgments",
+    "start": 900,
+    "end": 1074,
+    "text": "Generate explicit judgments with an LLM in SRW when you don't have human annotators available, or you need to scale up the number of judgments beyond what humans can provide."
+   },
+   {
+    "article": "os-search-plugins-search-relevance-judgments",
+    "start": 554,
+    "end": 689,
+    "text": "Using LLMs as automated judges (an approach known as LLM-as-a-Judge) to generate judgments by evaluating search results using a prompt."
+   }
+  ]
+ },
+ {
+  "id": "q035",
+  "text": "Which ready-made embedding model is a good pick when speed matters more than the very best quality?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "st-sentence-transformer-pretrained-models",
+    "start": 500,
+    "end": 587,
+    "text": "sentence-transformers/all-MiniLM-L6-v2 is 5 times faster and still offers good quality."
+   }
+  ]
+ },
+ {
+  "id": "q067",
+  "text": "Recall NDCG@10 RRF vs score-based 3.86%",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-hybrid-search-rrf",
+    "start": 2956,
+    "end": 3061,
+    "text": "In benchmarks on six BEIR datasets, RRF averaged 3.86% lower NDCG@10 than the score-based hybrid pipeline"
+   }
+  ]
+ },
+ {
+  "id": "q089",
+  "text": "When is score normalization a better choice than reciprocal rank fusion?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-hybrid-search-rrf",
+    "start": 2518,
+    "end": 2636,
+    "text": "Use the normalization processor when the score margins contain information that must be preserved in the final ranking"
+   }
+  ]
+ },
+ {
+  "id": "q085",
+  "text": "What is the trade-off of late interaction models compared with single-vector embeddings?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "st-multi-vector-encoder-usage-usage",
+    "start": 351,
+    "end": 507,
+    "text": "Preserves token-level matching information that single-vector models discard, typically yielding stronger retrieval at the cost of a larger index footprint."
+   }
+  ]
+ },
+ {
+  "id": "q029",
+  "text": "If I add a record whose ID already exists, does the old one get overwritten?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-faq-product-faq",
+    "start": 2345,
+    "end": 2501,
+    "text": "A standard insert does not check whether a primary key already exists. Inserting an entity with an existing key can create another entity with the same key."
+   },
+   {
+    "article": "mv-faq-product-faq",
+    "start": 2604,
+    "end": 2697,
+    "text": "A standard insert adds a new entity. To update an existing entity by primary key, use upsert."
+   },
+   {
+    "article": "mv-reference-glossary",
+    "start": 3610,
+    "end": 3750,
+    "text": "note that Milvus does not support primary key de-duplication for now. Therefore, there can be duplicate primary keys in the same collection."
+   }
+  ]
+ },
+ {
+  "id": "q038",
+  "text": "I want to group thousands of sentences by meaning without knowing how many groups there are. What should I use?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "st-sentence-transformer-applications-clustering",
+    "start": 458,
+    "end": 637,
+    "text": "In contrast to k-means, we can specify a threshold for the clustering: Clusters below that threshold are merged. This algorithm can be useful if the number of clusters is unknown."
+   }
+  ]
+ },
+ {
+  "id": "q069",
+  "text": "nlist recommended value 4 sqrt(n)",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "mv-faq-performance-faq",
+    "start": 102,
+    "end": 202,
+    "text": "the recommended value of nlist is 4 × sqrt(n), where n is the total number of entities in a segment."
+   }
+  ]
+ },
+ {
+  "id": "q062",
+  "text": "faiss binary quantization ADC asymmetric distance computation",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-vector-search-optimizing-storage-binary-quantization",
+    "start": 1072,
+    "end": 1218,
+    "text": "ADC maintains a full-precision query vector while rescaling it to have meaningful distance computations against binary-quantized document vectors."
+   }
+  ]
+ },
+ {
+  "id": "q076",
+  "text": "BINARY_VECTOR dim must be multiple of 8",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "mv-userguide-schema-binary-vector",
+    "start": 3577,
+    "end": 3674,
+    "text": "dim must be a multiple of 8 as binary vectors must be converted into a byte array when inserting."
+   }
+  ]
+ },
+ {
+  "id": "q020",
+  "text": "Is there a tool to score my whole question-answering bot, including whether its replies stick to the fetched material?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-integrations-integrate-with-ragas",
+    "start": 3792,
+    "end": 3914,
+    "text": "We take Answer relevancy, Faithfulness, Context recall, and Context precision as the metrics to evaluate our RAG pipeline."
+   },
+   {
+    "article": "mv-integrations-integrate-with-ragas",
+    "start": 397,
+    "end": 461,
+    "text": "Ragas is a framework that helps you evaluate your RAG pipelines."
+   }
+  ]
+ },
+ {
+  "id": "q077",
+  "text": "BM25BuiltInFunction default analyzer",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "mv-tutorials-full-text-search-with-milvus",
+    "start": 5085,
+    "end": 5236,
+    "text": "By default, the BM25BuiltInFunction will use the standard built-in analyzer, which is the most basic analyzer that tokenizes the text with punctuation."
+   },
+   {
+    "article": "mv-userguide-schema-analyzer-analyzer-overview",
+    "start": 2200,
+    "end": 2326,
+    "text": "If you omit analyzer configurations during collection creation, uses the standard analyzer for all text processing by default."
+   },
+   {
+    "article": "mv-userguide-schema-analyzer-choose-the-right-analyzer-for-your-use-case",
+    "start": 1505,
+    "end": 1637,
+    "text": "If you don't specify an analyzer when using text retrieval features like full text search, automatically uses the standard analyzer."
+   }
+  ]
+ },
+ {
+  "id": "q045",
+  "text": "Product codes and jargon are being chopped into bits and my word search misses them. What is this problem and how do I check it?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-userguide-schema-analyzer-choose-the-right-analyzer-for-your-use-case",
+    "start": 4497,
+    "end": 4555,
+    "text": "Over-tokenization: Technical terms being split incorrectly"
+   },
+   {
+    "article": "mv-userguide-schema-analyzer-choose-the-right-analyzer-for-your-use-case",
+    "start": 4365,
+    "end": 4431,
+    "text": "Always validate your configuration before applying to a collection"
+   }
+  ]
+ },
+ {
+  "id": "q019",
+  "text": "Can I turn what users click on into ratings of how good each result was?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "os-search-plugins-search-relevance-judgments",
+    "start": 4544,
+    "end": 4676,
+    "text": "SRW supports the Clicks Over Expected Clicks (COEC) click model, which uses *impression* and *click* signals to calculate judgments."
+   },
+   {
+    "article": "os-search-plugins-search-relevance-judgments",
+    "start": 238,
+    "end": 295,
+    "text": "Implicit judgments are ratings derived from user behavior"
+   }
+  ]
+ },
+ {
+  "id": "q090",
+  "text": "Why should you not apply a minimum score cutoff to RRF results?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-hybrid-search-rrf",
+    "start": 7485,
+    "end": 7664,
+    "text": "OpenSearch applies min_score to the RRF score, but that value depends on the number of query clauses and the rank constant rather than on how closely a document matches the query."
+   },
+   {
+    "article": "os-vector-search-ai-search-hybrid-search-rrf",
+    "start": 6870,
+    "end": 7076,
+    "text": "An RRF _score is a sum of reciprocal ranks, so it reflects only the positions a document occupied in the query clause results and has no relationship to the relevance scores of the underlying query clauses."
+   }
+  ]
+ },
+ {
+  "id": "q081",
+  "text": "Why does a cross-encoder usually judge relevance better than a bi-encoder?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "st-sentence-transformer-applications-retrieve-rerank",
+    "start": 1468,
+    "end": 1587,
+    "text": "The advantage of Cross-Encoders is the higher performance, as they perform attention across the query and the document."
+   }
+  ]
+ },
+ {
+  "id": "q025",
+  "text": "How does the trick of chopping a long vector into pieces and replacing each piece with a code work?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "os-vector-search-optimizing-storage-faiss-product-quantization",
+    "start": 217,
+    "end": 316,
+    "text": "PQ works by separating vectors into m subvectors and encoding each subvector with _code_size_ bits."
+   },
+   {
+    "article": "mv-reference",
+    "start": 7625,
+    "end": 7835,
+    "text": "The basic idea of PQ is to split the vector into m sub-vectors, each of which will find 2^{*nbits*} centroids based on kmeans, and each sub-vector will select the nearest centroid as its approximate sub-vector."
+   },
+   {
+    "article": "os-vector-search-getting-started-concepts",
+    "start": 6313,
+    "end": 6433,
+    "text": "Product quantization (PQ) divides high-dimensional vectors into smaller subspaces and quantizes each subspace separately"
+   },
+   {
+    "article": "mv-reference",
+    "start": 4846,
+    "end": 5060,
+    "text": "PQ (Product Quantization) uniformly decomposes the original high-dimensional vector space into Cartesian products of m low-dimensional vector spaces, and then quantizes the decomposed low-dimensional vector spaces."
+   },
+   {
+    "article": "mv-reference-gpu-index",
+    "start": 1911,
+    "end": 2125,
+    "text": "PQ (Product Quantization) uniformly decomposes the original high-dimensional vector space into Cartesian products of m low-dimensional vector spaces, and then quantizes the decomposed low-dimensional vector spaces."
+   }
+  ]
+ },
+ {
+  "id": "q065",
+  "text": "PQ code_size 8 m recommendation",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-vector-search-optimizing-storage-faiss-product-quantization",
+    "start": 1844,
+    "end": 1979,
+    "text": "In general, we recommend a setting of code_size = 8 and then tuning m to get the desired trade-off between memory footprint and recall."
+   }
+  ]
+ },
+ {
+  "id": "q013",
+  "text": "I narrow my similarity lookup with a condition and get back fewer hits than I asked for. Why does that happen?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "os-vector-search-filter-search-knn",
+    "start": 731,
+    "end": 865,
+    "text": "Because it is performed after the vector search, this approach may return significantly fewer than k results for a restrictive filter."
+   },
+   {
+    "article": "os-vector-search-filter-search-knn-efficient-knn-filtering",
+    "start": 5588,
+    "end": 5708,
+    "text": "Because post_filter runs after ANN retrieval, the final result count may be fewer than k when the filter is restrictive."
+   },
+   {
+    "article": "os-vector-search-filter-search-knn-post-filtering",
+    "start": 558,
+    "end": 691,
+    "text": "If you use the knn query alongside filters or other clauses (for example, bool, must, match), you might receive fewer than k results."
+   },
+   {
+    "article": "os-vector-search-ai-search-neural-sparse-ann",
+    "start": 10476,
+    "end": 10681,
+    "text": "The Lucene engine applies the filter after approximate retrieval (post-filtering). The results are the intersection of the top matches and the filter, so a selective filter can return fewer than k results."
+   }
+  ]
+ },
+ {
+  "id": "q060",
+  "text": "index.knn.faiss.efficient_filter.disable_exact_search",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-vector-search-filter-search-knn-efficient-knn-filtering",
+    "start": 3587,
+    "end": 3821,
+    "text": "you can disable this fallback by setting the index.knn.faiss.efficient_filter.disable_exact_search index setting to true. When this setting is enabled, the search returns only approximate results and skips the additional exact search."
+   }
+  ]
+ },
+ {
+  "id": "q084",
+  "text": "Why would you fine-tune a reranker instead of using a pretrained one as it is?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "st-cross-encoder-training-overview",
+    "start": 250,
+    "end": 350,
+    "text": "To avoid the reranker model reducing the performance on your use case, finetuning it can be crucial."
+   }
+  ]
+ },
+ {
+  "id": "q057",
+  "text": "approximate_threshold segments neural sparse ANN",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-neural-sparse-ann",
+    "start": 4053,
+    "end": 4193,
+    "text": "Segments with fewer documents than approximate_threshold: Indexed without clustering, so queries against them score every matching document."
+   },
+   {
+    "article": "os-vector-search-ai-search-neural-sparse-ann",
+    "start": 4432,
+    "end": 4566,
+    "text": "Segments with more documents than approximate_threshold: Indexed as neural sparse ANN segments and queried using the sparse ANN query."
+   }
+  ]
+ },
+ {
+  "id": "q010",
+  "text": "Not every message needs a document lookup, like a simple hello. How can the app decide whether to search at all?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-tutorials-how-to-enhance-your-rag",
+    "start": 10998,
+    "end": 11176,
+    "text": "This agent assesses whether the query needs to go through the RAG pipeline. If it does, the subsequent RAG pipeline is initiated; otherwise, the LLM directly addresses the query."
+   },
+   {
+    "article": "mv-integrations-langchain-agentic-rag-with-milvus-and-langgraph",
+    "start": 3600,
+    "end": 3710,
+    "text": "This node decides whether to use the retriever tool to search for information or respond directly to the user."
+   },
+   {
+    "article": "mv-integrations-langchain-agentic-rag-with-milvus-and-langgraph",
+    "start": 662,
+    "end": 736,
+    "text": "Decide whether to retrieve documents or respond directly to simple queries"
+   }
+  ]
+ },
+ {
+  "id": "q061",
+  "text": "binary quantization 1 bit 2 bit 4 bit compression ratio",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-vector-search-optimizing-storage-binary-quantization",
+    "start": 752,
+    "end": 858,
+    "text": "1-bit quantization: 32x compression 2-bit quantization: 16x compression 4-bit quantization: 8x compression"
+   },
+   {
+    "article": "st-sentence-transformer-applications-embedding-quantization",
+    "start": 901,
+    "end": 1058,
+    "text": "Binary quantization refers to the conversion of the float32 values in an embedding to 1-bit values, resulting in a 32x reduction in memory and storage usage."
+   }
+  ]
+ },
+ {
+  "id": "q011",
+  "text": "What can my pipeline do when the passages it fetched turn out to be off-topic?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-integrations-langchain-agentic-rag-with-milvus-and-langgraph",
+    "start": 3853,
+    "end": 3945,
+    "text": "If documents are not relevant, this node rewrites the question to improve retrieval results."
+   },
+   {
+    "article": "mv-tutorials-how-to-enhance-your-rag",
+    "start": 10323,
+    "end": 10430,
+    "text": "we can conduct a second round of reflection to verify whether these chunks can genuinely address the query."
+   },
+   {
+    "article": "mv-integrations-langchain-agentic-rag-with-milvus-and-langgraph",
+    "start": 777,
+    "end": 836,
+    "text": "Rewrite questions when retrieved documents are not relevant"
+   }
+  ]
+ },
+ {
+  "id": "q104",
+  "text": "What distinguishes symmetric from asymmetric semantic search?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "st-sentence-transformer-applications-semantic-search",
+    "start": 788,
+    "end": 925,
+    "text": "For symmetric semantic search your query and the entries in your corpus are of about the same length and have the same amount of content."
+   },
+   {
+    "article": "st-sentence-transformer-applications-semantic-search",
+    "start": 1313,
+    "end": 1471,
+    "text": "For asymmetric semantic search, you usually have a short query (like a question or some keywords) and you want to find a longer paragraph answering the query."
+   }
+  ]
+ },
+ {
+  "id": "q049",
+  "text": "How can a lookup reach the right neighbourhood quickly by hopping through layers of linked points?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-reference",
+    "start": 6398,
+    "end": 6621,
+    "text": "The search starts from the uppermost layer, finds the node closest to the target in this layer, and then enters the next layer to begin another search. After multiple iterations, it can quickly approach the target position."
+   }
+  ]
+ },
+ {
+  "id": "q052",
+  "text": "what does pagination_depth do in a hybrid query",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-hybrid-search-rrf",
+    "start": 6306,
+    "end": 6394,
+    "text": "It defines how many results each query clause contributes per shard, regardless of size."
+   }
+  ]
+ },
+ {
+  "id": "q001",
+  "text": "How can I stop the top hits from all being near copies of one another?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "os-vector-search-specialized-operations-vector-search-mmr",
+    "start": 155,
+    "end": 241,
+    "text": "MMR selects results that are both relevant to the query and different from each other."
+   }
+  ]
+ },
+ {
+  "id": "q095",
+  "text": "Why can an IVF search return fewer than the requested top-k vectors?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "mv-faq-product-faq",
+    "start": 6654,
+    "end": 6767,
+    "text": "If nlist and topk are large and nprobe is small, the number of vectors in the nprobe clusters may be less than k."
+   }
+  ]
+ },
+ {
+  "id": "q086",
+  "text": "Why does neural sparse search need less memory and CPU than dense semantic search?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-neural-sparse-search",
+    "start": 325,
+    "end": 547,
+    "text": "searches them using an inverted index, the same data structure used for BM25 keyword search. As a result, neural sparse search uses less memory and CPU than semantic search, which stores dense vectors and runs k-NN search."
+   }
+  ]
+ },
+ {
+  "id": "q050",
+  "text": "Where do my records and their bookkeeping information physically end up in Milvus?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-faq-product-faq",
+    "start": 965,
+    "end": 1100,
+    "text": "Inserted data, including vector data, scalar data, and collection-specific schema, are stored in persistent storage as incremental log."
+   },
+   {
+    "article": "mv-tutorials-build-rag-with-milvus",
+    "start": 3565,
+    "end": 3723,
+    "text": "Milvus stores data in persistent storage as incremental logs, including inserted data (vector data, scalar data, and collection-specific schema) and metadata."
+   },
+   {
+    "article": "mv-faq-product-faq",
+    "start": 1284,
+    "end": 1386,
+    "text": "Metadata are generated within Milvus. Each Milvus module has its own metadata that are stored in etcd."
+   }
+  ]
+ },
+ {
+  "id": "q002",
+  "text": "Is there a way to have the engine turn my plain documents into number lists itself, both when saving them and when querying?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "os-vector-search-getting-started-concepts",
+    "start": 1279,
+    "end": 1419,
+    "text": "AI search uses a machine learning (ML) model to generate vector embeddings automatically, both when you index documents and when you search."
+   },
+   {
+    "article": "os-vector-search-getting-started-vector-search-options",
+    "start": 594,
+    "end": 720,
+    "text": "Use this option to let OpenSearch automatically generate vector embeddings from your data using a machine learning (ML) model."
+   },
+   {
+    "article": "os-vector-search-ai-search-semantic-search",
+    "start": 176,
+    "end": 340,
+    "text": "At ingestion time, OpenSearch generates a vector for each document and stores it in a vector index. At search time, OpenSearch converts the query text into a vector"
+   }
+  ]
+ },
+ {
+  "id": "q008",
+  "text": "The model tends to ignore passages buried in the centre of a long prompt. Where should my strongest passages go?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-tutorials-how-to-enhance-your-rag",
+    "start": 9808,
+    "end": 9943,
+    "text": "chunks with relatively low confidence are placed in the middle, and chunks with relatively high confidence are positioned at both ends."
+   }
+  ]
+ },
+ {
+  "id": "q006",
+  "text": "How can I break a complicated multi-part user question apart so that looking things up works better?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-tutorials-how-to-enhance-your-rag",
+    "start": 3538,
+    "end": 3694,
+    "text": "When a user query is too complicated, we can use an LLM to break it down into simpler sub-queries before passing them on to the vector database and the LLM."
+   }
+  ]
+ },
+ {
+  "id": "q094",
+  "text": "What is the trade-off when choosing how many IVF clusters to probe at query time?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "mv-faq-performance-faq",
+    "start": 451,
+    "end": 571,
+    "text": "Setting nprobe is specific to the dataset and scenario, and involves a trade-off between accuracy and query performance."
+   },
+   {
+    "article": "mv-reference",
+    "start": 3733,
+    "end": 3832,
+    "text": "By adjusting nprobe, an ideal balance between accuracy and speed can be found for a given scenario."
+   },
+   {
+    "article": "mv-reference-gpu-index",
+    "start": 1354,
+    "end": 1453,
+    "text": "By adjusting nprobe, an ideal balance between accuracy and speed can be found for a given scenario."
+   }
+  ]
+ },
+ {
+  "id": "q039",
+  "text": "How do I discover what themes a pile of documents talks about?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "st-sentence-transformer-applications-clustering",
+    "start": 1685,
+    "end": 1804,
+    "text": "Sentence-Transformers can be used to identify these topics in a collection of sentences, paragraphs or short documents."
+   }
+  ]
+ },
+ {
+  "id": "q068",
+  "text": "NDCG@k definition",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-search-plugins-search-relevance-evaluate-search-quality",
+    "start": 1254,
+    "end": 1418,
+    "text": "NDCG@k: The Normalized Discounted Cumulative Gain, which compares the actual ranking of results against a perfect ranking, with higher weights given to top results."
+   }
+  ]
+ },
+ {
+  "id": "q097",
+  "text": "How can binary-quantized search recover most of the accuracy lost to compression?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "st-sentence-transformer-applications-embedding-quantization",
+    "start": 1882,
+    "end": 2163,
+    "text": "we first retrieve rescore_multiplier * top_k results with the binary query embedding and the binary document embeddings, i.e., the list of the first k results of the double-binary retrieval, and then rescore that list of binary document embeddings with the float32 query embedding."
+   },
+   {
+    "article": "os-vector-search-optimizing-storage-disk-based-vector-search",
+    "start": 1151,
+    "end": 1271,
+    "text": "The compressed index is searched first, and then the results are rescored using full-precision vectors loaded from disk."
+   },
+   {
+    "article": "os-vector-search-optimizing-storage-binary-quantization",
+    "start": 2521,
+    "end": 2667,
+    "text": "Using a higher oversample factor means that more candidates will be considered before ranking, improving accuracy but also increasing search time."
+   },
+   {
+    "article": "os-vector-search-optimizing-storage-binary-quantization",
+    "start": 902,
+    "end": 1070,
+    "text": "If your search results have low recall, you can enhance search quality by specifying asymmetric distance computation (ADC) or random rotation (RR) in the index mapping."
+   }
+  ]
+ },
+ {
+  "id": "q103",
+  "text": "Why can L2 distance and inner product rank results differently, and when do they agree?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "mv-faq-product-faq",
+    "start": 5743,
+    "end": 5940,
+    "text": "For normalized vectors, Euclidean distance (L2) is mathematically equivalent to inner product (IP). If these similarity metrics return different results, check to see if your vectors are normalized"
+   }
+  ]
+ },
+ {
+  "id": "q024",
+  "text": "How can I shrink each number in my embeddings down to a single byte?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-reference",
+    "start": 4587,
+    "end": 4693,
+    "text": "This index type can convert each FLOAT (4 bytes) to UINT8 (1 byte) by performing Scalar Quantization (SQ)."
+   },
+   {
+    "article": "st-sentence-transformer-applications-embedding-quantization",
+    "start": 3250,
+    "end": 3339,
+    "text": "To convert the float32 embeddings into int8, we use a process called scalar quantization."
+   }
+  ]
+ },
+ {
+  "id": "q040",
+  "text": "How do I make a small, cheap scoring model behave like a big accurate one?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "st-cross-encoder-training-distillation",
+    "start": 0,
+    "end": 162,
+    "text": "Model distillation refers to training an (often smaller) student model to mimic the behaviour of an (often larger) teacher model, or collection of teacher models."
+   },
+   {
+    "article": "st-cross-encoder-loss-overview",
+    "start": 291,
+    "end": 407,
+    "text": "These loss functions are specifically designed to be used when distilling the knowledge from one model into another."
+   }
+  ]
+ },
+ {
+  "id": "q021",
+  "text": "How do I automatically try many ways of mixing the word and meaning results and see which scores best?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "os-search-plugins-search-relevance-optimize-hybrid-search",
+    "start": 1789,
+    "end": 1974,
+    "text": "The hybrid search optimization experiment evaluates all combinations of the following parameter variants for each query in the query set and scores the results against the judgment list"
+   },
+   {
+    "article": "os-vector-search-ai-search-hybrid-search-rrf",
+    "start": 3213,
+    "end": 3368,
+    "text": "To compare the two processors on your own data and judgment lists, use Search Relevance Workbench, which evaluates both across a range of parameter values."
+   },
+   {
+    "article": "os-search-plugins-search-relevance-optimize-hybrid-search",
+    "start": 392,
+    "end": 492,
+    "text": "Search Relevance Workbench helps you systematically find the ideal set of parameters for your needs."
+   }
+  ]
+ },
+ {
+  "id": "q083",
+  "text": "How are a fast retriever and a slower, more accurate reranker combined in two stages?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "st-cross-encoder-applications",
+    "start": 2540,
+    "end": 2758,
+    "text": "First, you use an efficient Bi-Encoder to retrieve e.g. the top-100 most similar sentences for a query. Then, you use a Cross-Encoder to re-rank these 100 hits by computing the score for every (query, hit) combination."
+   },
+   {
+    "article": "st-sentence-transformer-applications-retrieve-rerank",
+    "start": 1674,
+    "end": 1789,
+    "text": "we use the retriever to create a set of e.g. 100 possible candidates which are then re-ranked by the Cross-Encoder."
+   },
+   {
+    "article": "st-sentence-transformer-usage-usage",
+    "start": 448,
+    "end": 611,
+    "text": "Often used as a first step in a two-step retrieval process, where a Cross-Encoder (a.k.a. reranker) model is used to re-rank the top-k results from the bi-encoder."
+   },
+   {
+    "article": "st-cross-encoder-usage-usage",
+    "start": 428,
+    "end": 521,
+    "text": "Cross Encoders are often used to re-rank the top-k results from a Sentence Transformer model."
+   },
+   {
+    "article": "st-cross-encoder-training-overview",
+    "start": 139,
+    "end": 249,
+    "text": "the Cross Encoder reranks the top X candidates from the retriever (which can be a Sentence Transformer model)."
+   },
+   {
+    "article": "mv-rerankers-rerankers-overview",
+    "start": 378,
+    "end": 512,
+    "text": "Rerankers are often employed after the first stage retrieval, typically done via vector Approximate Nearest Neighbor (ANN) techniques."
+   },
+   {
+    "article": "os-search-plugins-search-relevance-rerank-by-field-late-interaction",
+    "start": 564,
+    "end": 683,
+    "text": "By combining fast k-NN retrieval with token-level reranking, late interaction models efficiently handle complex queries"
+   },
+   {
+    "article": "os-vector-search-getting-started-concepts",
+    "start": 5251,
+    "end": 5408,
+    "text": "Reranking is a second-pass scoring step that reorders initial search results using a more sophisticated model, such as a cross-encoder, to improve relevance."
+   }
+  ]
+ },
+ {
+  "id": "q004",
+  "text": "How do I let a user ask follow-ups and still have the assistant know what we were talking about a moment ago?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-conversational-search",
+    "start": 364,
+    "end": 481,
+    "text": "Conversation history lets an LLM remember the context of the current conversation and understand follow-up questions."
+   },
+   {
+    "article": "os-vector-search-ai-search-conversational-search",
+    "start": 199,
+    "end": 293,
+    "text": "To answer follow-up questions, the model must remember the context of the entire conversation."
+   }
+  ]
+ },
+ {
+  "id": "q023",
+  "text": "My machine doesn't have enough RAM for all the vectors. Can the full-size ones live on the drive instead?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "os-vector-search-optimizing-storage-disk-based-vector-search",
+    "start": 560,
+    "end": 677,
+    "text": "These compression levels configure your index to keep quantized vectors in memory and full-precision vectors on disk."
+   },
+   {
+    "article": "os-vector-search-optimizing-storage",
+    "start": 352,
+    "end": 451,
+    "text": "it stores vectors on disk rather than in memory and builds indexes directly from quantized vectors."
+   },
+   {
+    "article": "mv-reference-disk-index",
+    "start": 123,
+    "end": 194,
+    "text": "DiskANN powers efficient on-disk vector searches within large datasets."
+   },
+   {
+    "article": "os-vector-search-getting-started-concepts",
+    "start": 6708,
+    "end": 6880,
+    "text": "Disk-based vector search stores vector embeddings on disk rather than in memory, using binary quantization to reduce memory consumption while maintaining search efficiency."
+   },
+   {
+    "article": "mv-reference-glossary",
+    "start": 6531,
+    "end": 6715,
+    "text": "Memory-mapped files enable efficient data handling by mapping file contents directly into memory. This is especially useful when memory is limited and loading all data is not possible."
+   }
+  ]
+ },
+ {
+  "id": "q101",
+  "text": "Why is the Hamming distance so fast for comparing binary embeddings?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "st-sentence-transformer-applications-embedding-quantization",
+    "start": 1509,
+    "end": 1645,
+    "text": "A huge advantage of the Hamming Distance is that it can be easily calculated with 2 CPU cycles, allowing for blazingly fast performance."
+   },
+   {
+    "article": "mv-userguide-schema-binary-vector",
+    "start": 2043,
+    "end": 2130,
+    "text": "Similarity between vectors can be quickly calculated using bitwise operations like XOR."
+   }
+  ]
+ },
+ {
+  "id": "q102",
+  "text": "Why use dot product instead of cosine similarity on normalized embeddings?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "st-sentence-transformer-usage-semantic-textual-similarity",
+    "start": 2699,
+    "end": 2884,
+    "text": "Dot product on normalized embeddings is equivalent to cosine similarity, but \"cosine\" will re-normalize the embeddings again. As a result, the \"dot\" metric will be faster than \"cosine\"."
+   }
+  ]
+ },
+ {
+  "id": "q009",
+  "text": "I match against small pieces of text but want to hand the model more of the surrounding text. How is that done?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-tutorials-how-to-enhance-your-rag",
+    "start": 7917,
+    "end": 8050,
+    "text": "The Sentence Window Retrieval technique decouples the document chunk used for embedding retrieval from the chunk provided to the LLM."
+   },
+   {
+    "article": "mv-tutorials-how-to-enhance-your-rag",
+    "start": 6058,
+    "end": 6232,
+    "text": "if a specific number, *n*, of child chunks from the first *k* child chunks belong to the same parent chunk, we provide this parent chunk to the LLM as contextual information."
+   }
+  ]
+ },
+ {
+  "id": "q003",
+  "text": "I want every item that is close enough to my input, not just a set number of the closest ones. Which kind of lookup does that?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "os-vector-search-getting-started-concepts",
+    "start": 4256,
+    "end": 4364,
+    "text": "Radial search retrieves all vectors within a specified distance or similarity threshold from a query vector."
+   },
+   {
+    "article": "mv-reference-glossary",
+    "start": 9928,
+    "end": 10029,
+    "text": "Range search allows you to find vectors that lie within a specified distance from your search vector."
+   },
+   {
+    "article": "mv-about-overview",
+    "start": 6303,
+    "end": 6380,
+    "text": "Range Search: Finds vectors within a specified radius from your query vector."
+   }
+  ]
+ },
+ {
+  "id": "q098",
+  "text": "Why does random rotation help binary quantization?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "os-vector-search-optimizing-storage-binary-quantization",
+    "start": 1402,
+    "end": 1655,
+    "text": "RR addresses the issue of binary quantization giving equal weight to each vector dimension during the quantization process. By rotating the distribution, RR can redistribute variance (information) from high-variance dimensions to low-variance dimensions"
+   }
+  ]
+ },
+ {
+  "id": "q030",
+  "text": "Why are freshly added rows slow to search compared with older ones?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-faq-performance-faq",
+    "start": 1987,
+    "end": 2142,
+    "text": "because new segments may not have reached the threshold for index building, Milvus resorts to brute-force search—significantly impacting query performance."
+   },
+   {
+    "article": "mv-faq-performance-faq",
+    "start": 983,
+    "end": 1105,
+    "text": "If a segment has not been indexed, Milvus resorts to brute-force search on the raw data—drastically increasing query time."
+   }
+  ]
+ },
+ {
+  "id": "q074",
+  "text": "Woodpecker WAL Milvus 2.6",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "mv-reference-glossary",
+    "start": 14530,
+    "end": 14615,
+    "text": "Woodpecker is a cloud-native WAL system in Milvus 2.6 that replaces Kafka and Pulsar."
+   }
+  ]
+ },
+ {
+  "id": "q080",
+  "text": "MMR diversity parameter closer to 1",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-vector-search-specialized-operations-vector-search-mmr",
+    "start": 635,
+    "end": 699,
+    "text": "is the diversity parameter (closer to 1 means higher diversity)."
+   }
+  ]
+ },
+ {
+  "id": "q073",
+  "text": "GPU_CAGRA memory usage",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "mv-reference-gpu-index",
+    "start": 3435,
+    "end": 3519,
+    "text": "GPU_CAGRA: Memory usage is approximately 1.8 times that of the original vector data."
+   }
+  ]
+ },
+ {
+  "id": "q058",
+  "text": "plugins.neural_search.circuit_breaker.limit default",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-neural-sparse-ann",
+    "start": 11485,
+    "end": 11535,
+    "text": "The default value of circuit_breaker.limit is 10%."
+   }
+  ]
+ },
+ {
+  "id": "q055",
+  "text": "neural_sparse_two_phase_processor how it works",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-neural-sparse-search",
+    "start": 1658,
+    "end": 1903,
+    "text": "The processor splits the query tokens into high-weight and low-weight tokens. OpenSearch first scores documents using the high-weight tokens and selects the top documents. Then OpenSearch rescores these top documents using the low-weight tokens."
+   }
+  ]
+ },
+ {
+  "id": "q107",
+  "text": "Why do analyzers slow down how soon newly inserted text becomes searchable?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "mv-userguide-schema-analyzer-analyzer-overview",
+    "start": 712,
+    "end": 843,
+    "text": "For full text search, DataNode and QueryNode channels consume data more slowly because they must wait for tokenization to complete."
+   }
+  ]
+ },
+ {
+  "id": "q106",
+  "text": "Why does the choice of analyzer matter for full-text search quality?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "mv-userguide-schema-analyzer-choose-the-right-analyzer-for-your-use-case",
+    "start": 1067,
+    "end": 1165,
+    "text": "Choosing the wrong analyzer can make relevant documents unsearchable or return irrelevant results."
+   },
+   {
+    "article": "mv-userguide-schema-analyzer-choose-the-right-analyzer-for-your-use-case",
+    "start": 6418,
+    "end": 6593,
+    "text": "Analyzers directly impact BM25-based full text search through sparse vector generation. Use the same analyzer for both indexing and querying to ensure consistent tokenization."
+   }
+  ]
+ },
+ {
+  "id": "q014",
+  "text": "Which way of restricting results by a condition still gives me the full number of matches I requested?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "os-vector-search-filter-search-knn",
+    "start": 181,
+    "end": 373,
+    "text": "This approach applies filtering during the vector search, as opposed to before or after the vector search, which ensures that k results are returned (if there are at least k results in total)."
+   },
+   {
+    "article": "os-vector-search-ai-search-neural-sparse-ann",
+    "start": 10682,
+    "end": 10859,
+    "text": "The native engine pushes the filter down as a candidate set before retrieval (pre-filtering). Retrieval runs within the filtered set, so the query can return the full k results."
+   },
+   {
+    "article": "os-vector-search-filter-search-knn-efficient-knn-filtering",
+    "start": 3394,
+    "end": 3507,
+    "text": "the algorithm falls back to an exact search over the filtered document IDs to ensure that k results are returned."
+   }
+  ]
+ },
+ {
+  "id": "q015",
+  "text": "Old news articles keep outranking fresh ones. How can recency count toward the ordering?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-userguide-embeddings-reranking-reranking-decay-ranker-overview",
+    "start": 731,
+    "end": 940,
+    "text": "Decay rankers in address this need by adjusting search rankings based on numeric field values. They allow you to balance vector similarity with \"freshness,\" \"nearness,\" or other numeric properties of your data"
+   }
+  ]
+ },
+ {
+  "id": "q109",
+  "text": "What is the latency cost of loading vector data from object storage only when needed?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "mv-about-overview",
+    "start": 8874,
+    "end": 9006,
+    "text": "This can reduce local resource requirements, but a query that needs uncached data incurs additional I/O and can have higher latency."
+   }
+  ]
+ },
+ {
+  "id": "q064",
+  "text": "HNSW memory formula 1.1 * (dimension * bits / 8 + 8 * m)",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-vector-search-optimizing-storage-binary-quantization",
+    "start": 3032,
+    "end": 3101,
+    "text": "can be estimated as 1.1 * (dimension * bits / 8 + 8 * m) bytes/vector"
+   },
+   {
+    "article": "os-vector-search-optimizing-storage-lucene-scalar-quantization",
+    "start": 3774,
+    "end": 3861,
+    "text": "can be estimated as 1.1 * (dimension * bits_per_dimension / 8 + 8 * m) bytes per vector"
+   }
+  ]
+ },
+ {
+  "id": "q053",
+  "text": "fusion mode window_size default",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-hybrid-search-fusion-mode",
+    "start": 5223,
+    "end": 5413,
+    "text": "OpenSearch collects up to window_size results for each subquery across all shards, normalizes and combines them, and returns the requested page from the combined ranking. The default is 100."
+   }
+  ]
+ },
+ {
+  "id": "q033",
+  "text": "Can I search scanned pages with a text question without running character recognition first?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "st-multi-vector-encoder-usage-usage",
+    "start": 508,
+    "end": 641,
+    "text": "State of the art for visual document retrieval (ColPali-style), where text queries match page images directly, skipping OCR entirely."
+   },
+   {
+    "article": "st-sparse-encoder-usage-usage",
+    "start": 729,
+    "end": 829,
+    "text": "naver/v-splade-efficient and naver/v-splade-quality match text queries against document page images."
+   }
+  ]
+ },
+ {
+  "id": "q037",
+  "text": "The model card says to stick a short instruction in front of each input. Which inputs get what?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "st-sentence-transformer-applications-computing-embeddings",
+    "start": 1085,
+    "end": 1200,
+    "text": "with intfloat/multilingual-e5-large you should prefix all queries with \"query: \" and all passages with \"passage: \"."
+   }
+  ]
+ },
+ {
+  "id": "q093",
+  "text": "Why do some requests, like sorting or aggregations, make an in-query fusion search slower?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-hybrid-search-fusion-mode",
+    "start": 10254,
+    "end": 10404,
+    "text": "The following features are supported in fusion mode but require OpenSearch to run the subqueries a second time on every shard, which increases latency"
+   }
+  ]
+ },
+ {
+  "id": "q066",
+  "text": "lucene sq confidence_interval which bits",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-vector-search-optimizing-storage-lucene-scalar-quantization",
+    "start": 1476,
+    "end": 1551,
+    "text": "The confidence_interval parameter is only supported for 7-bit quantization."
+   }
+  ]
+ },
+ {
+  "id": "q028",
+  "text": "I deleted lots of records but my storage bill did not go down. Why not?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-faq-product-faq",
+    "start": 11044,
+    "end": 11152,
+    "text": "Although deleting data marks entities as \"logically deleted,\" the actual space might not be freed instantly."
+   }
+  ]
+ },
+ {
+  "id": "q027",
+  "text": "Can a graphics card help me serve a huge number of simultaneous lookups?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-reference-gpu-index",
+    "start": 0,
+    "end": 146,
+    "text": "Milvus supports various GPU index types to accelerate search performance and efficiency, especially in high-throughput, and high-recall scenarios."
+   },
+   {
+    "article": "mv-about-overview",
+    "start": 8433,
+    "end": 8560,
+    "text": "Milvus implements hardware acceleration to enhance vector search performance and supports GPU indexing, such as NVIDIA's CAGRA."
+   },
+   {
+    "article": "mv-reference-gpu-index",
+    "start": 466,
+    "end": 589,
+    "text": "If you want to fully maximize throughput, you will need extremely high request pressure or a large number of query vectors."
+   }
+  ]
+ },
+ {
+  "id": "q044",
+  "text": "How does a search for words cope with plurals and verb endings, so that running also matches run?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-userguide-schema-analyzer-analyzer-overview",
+    "start": 7385,
+    "end": 7455,
+    "text": "stemmer: Reduces words to their root forms for more flexible matching."
+   },
+   {
+    "article": "mv-userguide-schema-analyzer-choose-the-right-analyzer-for-your-use-case",
+    "start": 984,
+    "end": 1029,
+    "text": "reducing words to their root form (stemming)."
+   }
+  ]
+ },
+ {
+  "id": "q048",
+  "text": "How can I check how good a text-to-vector model is on standard public tests?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "st-sentence-transformer-usage-mteb-evaluation",
+    "start": 0,
+    "end": 215,
+    "text": "The Massive Text Embedding Benchmark (MTEB) is a comprehensive benchmark suite for evaluating embedding models across diverse NLP tasks like retrieval, classification, clustering, reranking, and semantic similarity."
+   }
+  ]
+ },
+ {
+  "id": "q070",
+  "text": "Milvus max vector dimension 32,768",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "mv-faq-product-faq",
+    "start": 6999,
+    "end": 7154,
+    "text": "Milvus can manage vectors with up to 32,768 dimensions by default. You can increase the value of Proxy.maxDimension to allow for a larger dimension vector."
+   }
+  ]
+ },
+ {
+  "id": "q012",
+  "text": "How do I answer questions that need several linked facts, such as something about the child of someone's teacher?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-tutorials-graph-rag-with-milvus",
+    "start": 1113,
+    "end": 1299,
+    "text": "It is a simple RAG paradigm with multi-way retrieval and then reranking, but it implements Graph RAG logically, and achieves state-of-the-art performance in handling multi-hop questions."
+   },
+   {
+    "article": "mv-tutorials-graph-rag-with-milvus",
+    "start": 621,
+    "end": 798,
+    "text": "KGs present entities and their relationships in a structured way, providing more precise retrieval information and helping RAG to better handle complex question-answering tasks."
+   }
+  ]
+ },
+ {
+  "id": "q026",
+  "text": "I need results that are guaranteed to be perfectly correct on a modest collection. Which index should I pick?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-reference",
+    "start": 2729,
+    "end": 2823,
+    "text": "FLAT does not compress vectors, and is the only index that can guarantee exact search results."
+   },
+   {
+    "article": "mv-reference-gpu-index",
+    "start": 2897,
+    "end": 3058,
+    "text": "GPU_BRUTE_FORCE is tailored for cases where extremely high recall is crucial, guaranteeing a recall of 1 by comparing each query with all vectors in the dataset."
+   },
+   {
+    "article": "os-vector-search-getting-started-concepts",
+    "start": 2554,
+    "end": 2696,
+    "text": "Exact k-NN search performs a brute-force comparison between a query vector and all vectors in an index, computing the exact nearest neighbors."
+   },
+   {
+    "article": "mv-reference",
+    "start": 9248,
+    "end": 9346,
+    "text": "BIN_FLAT does not compress vectors, and is the only index that can guarantee exact search results."
+   }
+  ]
+ },
+ {
+  "id": "q041",
+  "text": "When teaching a relevance model, what sort of wrong examples teach it the most: obviously unrelated ones or misleading ones?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "st-cross-encoder-training-overview",
+    "start": 1434,
+    "end": 1524,
+    "text": "Hard negatives: passages that seem like they might be relevant for the query, but are not."
+   },
+   {
+    "article": "st-cross-encoder-training-overview",
+    "start": 1176,
+    "end": 1336,
+    "text": "The success of training CrossEncoder models often depends on the quality of the *negatives*, i.e. the passages for which the query-negative score should be low."
+   }
+  ]
+ },
+ {
+  "id": "q043",
+  "text": "Does the database keep traffic encrypted and limit what each account can do?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "mv-about-overview",
+    "start": 9784,
+    "end": 9968,
+    "text": "TLS encryption secures all communications within the network. Additionally, RBAC allows for fine-grained access control by assigning specific permissions to users based on their roles."
+   }
+  ]
+ },
+ {
+  "id": "q005",
+  "text": "My chatbot knows nothing about recent events. How can I get correct answers out of it anyway?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "os-vector-search-ai-search-conversational-search",
+    "start": 3854,
+    "end": 3929,
+    "text": "If you add current information as context, the LLM can generate a response."
+   },
+   {
+    "article": "os-vector-search-ai-search-conversational-search",
+    "start": 482,
+    "end": 608,
+    "text": "Retrieval-augmented generation (RAG) lets an LLM supplement its static knowledge base with proprietary or current information."
+   }
+  ]
+ },
+ {
+  "id": "q079",
+  "text": "ColBERT MaxSim operator scoring",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "st-multi-vector-encoder-usage-usage",
+    "start": 189,
+    "end": 350,
+    "text": "Queries and documents are scored with the MaxSim operator: for each query token, take the maximum similarity to any document token, then sum across query tokens."
+   }
+  ]
+ },
+ {
+  "id": "q088",
+  "text": "Why combine keyword search with vector search instead of relying on one of them?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "os-vector-search-getting-started-concepts",
+    "start": 3948,
+    "end": 4051,
+    "text": "This approach ensures that results include both exact keyword matches and conceptually similar content."
+   },
+   {
+    "article": "mv-tutorials-hybrid-search-with-milvus",
+    "start": 676,
+    "end": 819,
+    "text": "Hybrid Retrieval: Combines both Dense and Sparse approaches, capturing the full context and specific keywords for comprehensive search results."
+   },
+   {
+    "article": "mv-tutorials-full-text-search-with-milvus",
+    "start": 208,
+    "end": 380,
+    "text": "While semantic search is better at understanding meaning and context, full-text search excels at precise keyword matching, making it a useful complement to semantic search."
+   },
+   {
+    "article": "mv-tutorials-how-to-enhance-your-rag",
+    "start": 7327,
+    "end": 7450,
+    "text": "This approach leverages diverse retrieval methods to improve retrieval quality and address potential gaps in vector recall."
+   },
+   {
+    "article": "mv-tutorials-full-text-search-with-milvus",
+    "start": 6317,
+    "end": 6432,
+    "text": "Hybrid search balances precision and semantic understanding, improving accuracy and robustness for diverse queries."
+   },
+   {
+    "article": "mv-userguide-schema-sparse-vector",
+    "start": 138,
+    "end": 322,
+    "text": "While dense vectors excel in semantic understanding, sparse vectors often provide more predictable matching results, especially when searching for special terms or textual identifiers."
+   }
+  ]
+ },
+ {
+  "id": "q099",
+  "text": "Why does product quantization require a training step?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "os-vector-search-optimizing-storage-faiss-product-quantization",
+    "start": 622,
+    "end": 760,
+    "text": "To minimize loss in accuracy, PQ requires a training step that builds a model based on the distribution of the data that will be searched."
+   }
+  ]
+ },
+ {
+  "id": "q082",
+  "text": "Why not use a cross-encoder to search an entire large collection directly?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "st-cross-encoder-applications",
+    "start": 893,
+    "end": 1047,
+    "text": "However, for many application they are not practical as they do not produce embeddings we could e.g. index or efficiently compare using cosine similarity."
+   },
+   {
+    "article": "st-sentence-transformer-applications-retrieve-rerank",
+    "start": 1588,
+    "end": 1666,
+    "text": "Scoring thousands or millions of (query, document)-pairs would be rather slow."
+   },
+   {
+    "article": "st-cross-encoder-applications",
+    "start": 2304,
+    "end": 2414,
+    "text": "Cross-Encoder achieve higher performance than Bi-Encoders, however, they do not scale well for large datasets."
+   },
+   {
+    "article": "st-cross-encoder-usage-usage",
+    "start": 277,
+    "end": 388,
+    "text": "Often slower than a Sentence Transformer model, as it requires computation for each pair rather than each text."
+   },
+   {
+    "article": "st-cross-encoder-applications",
+    "start": 1573,
+    "end": 1732,
+    "text": "Clustering 10,000 sentence with CrossEncoders would require computing similarity scores for about 50 Million sentence combinations, which takes about 65 hours."
+   }
+  ]
+ },
+ {
+  "id": "q078",
+  "text": "all-MiniLM-L6-v2 max_seq_length",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "st-sentence-transformer-applications-computing-embeddings",
+    "start": 4283,
+    "end": 4364,
+    "text": "print(\"Max Sequence Length:\", model.max_seq_length) # => Max Sequence Length: 256"
+   }
+  ]
+ },
+ {
+  "id": "q100",
+  "text": "Why does enabling scalar quantization in Lucene increase disk usage even though it saves memory?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "os-vector-search-optimizing-storage-lucene-scalar-quantization",
+    "start": 668,
+    "end": 792,
+    "text": "quantization slightly increases disk usage because it requires storing both the raw input vectors and the quantized vectors."
+   }
+  ]
+ },
+ {
+  "id": "q034",
+  "text": "My documents are in many languages. Do I have to tell the model which language each input is in?",
+  "kind": "paraphrase",
+  "answers": [
+   {
+    "article": "st-sentence-transformer-pretrained-models",
+    "start": 1818,
+    "end": 1864,
+    "text": "You do not need to specify the input language."
+   }
+  ]
+ },
+ {
+  "id": "q059",
+  "text": "knn.advanced.filtered_exact_search_threshold",
+  "kind": "keyword",
+  "answers": [
+   {
+    "article": "os-vector-search-filter-search-knn-efficient-knn-filtering",
+    "start": 2911,
+    "end": 3045,
+    "text": "An index-level threshold defined in the knn.advanced.filtered_exact_search_threshold setting that specifies to switch to exact search."
+   }
+  ]
+ },
+ {
+  "id": "q108",
+  "text": "Why does a column-oriented vector database speed up queries?",
+  "kind": "concept",
+  "answers": [
+   {
+    "article": "mv-about-overview",
+    "start": 4751,
+    "end": 4932,
+    "text": "When performing queries, a column-oriented database reads only the specific fields involved in the query, rather than entire rows, which greatly reduces the amount of data accessed."
+   }
+  ]
+ }
+]
