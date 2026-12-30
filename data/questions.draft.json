@@ -410,6 +410,10 @@
    {
     "article": "mv-reference-gpu-index",
     "quote": "PQ (Product Quantization) uniformly decomposes the original high-dimensional vector space into Cartesian products of m low-dimensional vector spaces, and then quantizes the decomposed low-dimensional vector spaces."
+   },
+   {
+    "article": "os-vector-search-optimizing-storage-faiss-product-quantization",
+    "quote": "m determines the number of subvectors into which vectors should be split for separate encoding. Consequently, the dimension needs to be divisible by m. _code_size_ determines the number of bits used to encode each subvector."
    }
   ]
  },
@@ -460,6 +464,10 @@
    {
     "article": "mv-faq-product-faq",
     "quote": "Although deleting data marks entities as \"logically deleted,\" the actual space might not be freed instantly."
+   },
+   {
+    "article": "mv-faq-product-faq",
+    "quote": "A separate process called Garbage Collection (GC) periodically removes these \"Dropped\" segments, freeing up the storage space they occupied. This ensures efficient use of storage but can introduce a slight delay between deletion and space reclamation."
    }
   ]
  },

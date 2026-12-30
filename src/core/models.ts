@@ -1,18 +1,7 @@
 import { AutoModelForSequenceClassification, AutoTokenizer, pipeline } from '@huggingface/transformers'
 import type { FeatureExtractionPipeline } from '@huggingface/transformers'
-
-export interface EmbeddingModel { id: string; queryPrefix: string; pooling: 'mean' | 'cls' }
-
-/** `queryPrefix` is part of how the model was trained: questions get it, passages do not. */
-export const EMBEDDERS = {
-  bge: { id: 'Xenova/bge-small-en-v1.5', queryPrefix: 'Represent this sentence for searching relevant passages: ', pooling: 'cls' },
-  minilm: { id: 'Xenova/all-MiniLM-L6-v2', queryPrefix: '', pooling: 'mean' },
-} as const satisfies Record<string, EmbeddingModel>
-
-/** The embedding model the page uses. Chosen on the tuning questions, see `npm run eval`. */
-export const SHIPPED_EMBEDDER: keyof typeof EMBEDDERS = 'bge'
-
-export const RERANKER = 'Xenova/ms-marco-MiniLM-L-6-v2'
+import { RERANKER } from './models-info.ts'
+import type { EmbeddingModel } from './models-info.ts'
 
 export interface Progress { file: string; loaded: number; total: number }
 type OnProgress = (p: Progress) => void
@@ -54,5 +43,3 @@ export async function loadReranker(onProgress?: OnProgress): Promise<Reranker> {
     return scores
   }
 }
-
-export const sigmoid = (x: number) => 1 / (1 + Math.exp(-x))

@@ -1,0 +1,649 @@
+{
+ "settings": {
+  "embedder": "Xenova/bge-small-en-v1.5",
+  "reranker": "Xenova/ms-marco-MiniLM-L-6-v2",
+  "chunking": {
+   "maxWords": 120,
+   "overlapSentences": 1
+  },
+  "depth": {
+   "retrieve": 50,
+   "rerank": 20,
+   "prompt": 4
+  },
+  "tuneQuestions": {
+   "own": 40,
+   "squad": 200
+  }
+ },
+ "tuning": [
+  {
+   "set": "own",
+   "group": "size",
+   "label": "40 words",
+   "chunks": 2050,
+   "keyword": 0.506,
+   "vector": 0.419,
+   "hybrid": 0.533
+  },
+  {
+   "set": "own",
+   "group": "size",
+   "label": "80 words",
+   "chunks": 1376,
+   "keyword": 0.572,
+   "vector": 0.487,
+   "hybrid": 0.567
+  },
+  {
+   "set": "own",
+   "group": "size",
+   "label": "120 words",
+   "chunks": 1289,
+   "keyword": 0.583,
+   "vector": 0.509,
+   "hybrid": 0.579
+  },
+  {
+   "set": "own",
+   "group": "size",
+   "label": "200 words",
+   "chunks": 1272,
+   "keyword": 0.585,
+   "vector": 0.519,
+   "hybrid": 0.603
+  },
+  {
+   "set": "own",
+   "group": "title",
+   "label": "without title",
+   "chunks": 1289,
+   "keyword": 0.609,
+   "vector": 0.543,
+   "hybrid": 0.587
+  },
+  {
+   "set": "own",
+   "group": "model",
+   "label": "all-MiniLM-L6-v2",
+   "chunks": 1289,
+   "keyword": 0.583,
+   "vector": 0.49,
+   "hybrid": 0.63
+  },
+  {
+   "set": "squad",
+   "group": "size",
+   "label": "120 words",
+   "chunks": 3165,
+   "keyword": 0.861,
+   "vector": 0.808,
+   "hybrid": 0.871
+  },
+  {
+   "set": "squad",
+   "group": "model",
+   "label": "all-MiniLM-L6-v2",
+   "chunks": 3165,
+   "keyword": 0.861,
+   "vector": 0.744,
+   "hybrid": 0.829
+  }
+ ],
+ "test": {
+  "own": {
+   "questions": 69,
+   "chunks": 1289,
+   "pipelines": {
+    "keyword": {
+     "hit1": {
+      "mean": 0.464,
+      "low": 0.348,
+      "high": 0.58
+     },
+     "hit5": {
+      "mean": 0.58,
+      "low": 0.464,
+      "high": 0.696
+     },
+     "mrr": {
+      "mean": 0.511,
+      "low": 0.403,
+      "high": 0.62
+     },
+     "ndcg": {
+      "mean": 0.504,
+      "low": 0.401,
+      "high": 0.605
+     },
+     "recall20": {
+      "mean": 0.636,
+      "low": 0.528,
+      "high": 0.743
+     }
+    },
+    "vector": {
+     "hit1": {
+      "mean": 0.391,
+      "low": 0.275,
+      "high": 0.507
+     },
+     "hit5": {
+      "mean": 0.652,
+      "low": 0.536,
+      "high": 0.754
+     },
+     "mrr": {
+      "mean": 0.502,
+      "low": 0.398,
+      "high": 0.601
+     },
+     "ndcg": {
+      "mean": 0.511,
+      "low": 0.412,
+      "high": 0.605
+     },
+     "recall20": {
+      "mean": 0.657,
+      "low": 0.554,
+      "high": 0.748
+     }
+    },
+    "hybrid": {
+     "hit1": {
+      "mean": 0.449,
+      "low": 0.333,
+      "high": 0.565
+     },
+     "hit5": {
+      "mean": 0.667,
+      "low": 0.551,
+      "high": 0.768
+     },
+     "mrr": {
+      "mean": 0.532,
+      "low": 0.427,
+      "high": 0.632
+     },
+     "ndcg": {
+      "mean": 0.523,
+      "low": 0.425,
+      "high": 0.617
+     },
+     "recall20": {
+      "mean": 0.733,
+      "low": 0.636,
+      "high": 0.818
+     }
+    },
+    "keyword+rerank": {
+     "hit1": {
+      "mean": 0.507,
+      "low": 0.391,
+      "high": 0.623
+     },
+     "hit5": {
+      "mean": 0.623,
+      "low": 0.507,
+      "high": 0.725
+     },
+     "mrr": {
+      "mean": 0.559,
+      "low": 0.446,
+      "high": 0.664
+     },
+     "ndcg": {
+      "mean": 0.538,
+      "low": 0.436,
+      "high": 0.636
+     },
+     "recall20": {
+      "mean": 0.636,
+      "low": 0.528,
+      "high": 0.743
+     }
+    },
+    "vector+rerank": {
+     "hit1": {
+      "mean": 0.551,
+      "low": 0.42,
+      "high": 0.667
+     },
+     "hit5": {
+      "mean": 0.667,
+      "low": 0.551,
+      "high": 0.768
+     },
+     "mrr": {
+      "mean": 0.613,
+      "low": 0.502,
+      "high": 0.714
+     },
+     "ndcg": {
+      "mean": 0.575,
+      "low": 0.472,
+      "high": 0.666
+     },
+     "recall20": {
+      "mean": 0.657,
+      "low": 0.554,
+      "high": 0.748
+     }
+    },
+    "hybrid+rerank": {
+     "hit1": {
+      "mean": 0.565,
+      "low": 0.435,
+      "high": 0.681
+     },
+     "hit5": {
+      "mean": 0.725,
+      "low": 0.623,
+      "high": 0.826
+     },
+     "mrr": {
+      "mean": 0.638,
+      "low": 0.534,
+      "high": 0.734
+     },
+     "ndcg": {
+      "mean": 0.607,
+      "low": 0.514,
+      "high": 0.691
+     },
+     "recall20": {
+      "mean": 0.733,
+      "low": 0.636,
+      "high": 0.818
+     }
+    }
+   },
+   "byKind": {
+    "keyword": {
+     "n": 16,
+     "keyword": 0.927,
+     "vector": 0.833,
+     "hybrid": 0.938,
+     "keyword+rerank": 0.938,
+     "vector+rerank": 0.938,
+     "hybrid+rerank": 0.938
+    },
+    "paraphrase": {
+     "n": 32,
+     "keyword": 0.237,
+     "vector": 0.22,
+     "hybrid": 0.242,
+     "keyword+rerank": 0.244,
+     "vector+rerank": 0.332,
+     "hybrid+rerank": 0.379
+    },
+    "concept": {
+     "n": 21,
+     "keyword": 0.61,
+     "vector": 0.68,
+     "hybrid": 0.664,
+     "keyword+rerank": 0.75,
+     "vector+rerank": 0.794,
+     "hybrid+rerank": 0.806
+    }
+   },
+   "gain": [
+    {
+     "from": "keyword",
+     "to": "hybrid",
+     "mrr": 0.021,
+     "low": -0.04,
+     "high": 0.078
+    },
+    {
+     "from": "vector",
+     "to": "hybrid",
+     "mrr": 0.03,
+     "low": -0.04,
+     "high": 0.106
+    },
+    {
+     "from": "hybrid",
+     "to": "hybrid+rerank",
+     "mrr": 0.106,
+     "low": 0.032,
+     "high": 0.182
+    }
+   ]
+  },
+  "squad": {
+   "questions": 300,
+   "chunks": 3165,
+   "pipelines": {
+    "keyword": {
+     "hit1": {
+      "mean": 0.783,
+      "low": 0.737,
+      "high": 0.827
+     },
+     "hit5": {
+      "mean": 0.943,
+      "low": 0.917,
+      "high": 0.967
+     },
+     "mrr": {
+      "mean": 0.851,
+      "low": 0.818,
+      "high": 0.883
+     },
+     "ndcg": {
+      "mean": 0.873,
+      "low": 0.845,
+      "high": 0.901
+     },
+     "recall20": {
+      "mean": 0.973,
+      "low": 0.955,
+      "high": 0.99
+     }
+    },
+    "vector": {
+     "hit1": {
+      "mean": 0.637,
+      "low": 0.58,
+      "high": 0.69
+     },
+     "hit5": {
+      "mean": 0.873,
+      "low": 0.833,
+      "high": 0.91
+     },
+     "mrr": {
+      "mean": 0.74,
+      "low": 0.698,
+      "high": 0.781
+     },
+     "ndcg": {
+      "mean": 0.783,
+      "low": 0.745,
+      "high": 0.818
+     },
+     "recall20": {
+      "mean": 0.948,
+      "low": 0.922,
+      "high": 0.973
+     }
+    },
+    "hybrid": {
+     "hit1": {
+      "mean": 0.763,
+      "low": 0.713,
+      "high": 0.81
+     },
+     "hit5": {
+      "mean": 0.943,
+      "low": 0.917,
+      "high": 0.97
+     },
+     "mrr": {
+      "mean": 0.844,
+      "low": 0.809,
+      "high": 0.876
+     },
+     "ndcg": {
+      "mean": 0.869,
+      "low": 0.84,
+      "high": 0.897
+     },
+     "recall20": {
+      "mean": 0.982,
+      "low": 0.965,
+      "high": 0.995
+     }
+    },
+    "keyword+rerank": {
+     "hit1": {
+      "mean": 0.9,
+      "low": 0.863,
+      "high": 0.933
+     },
+     "hit5": {
+      "mean": 0.97,
+      "low": 0.95,
+      "high": 0.987
+     },
+     "mrr": {
+      "mean": 0.931,
+      "low": 0.905,
+      "high": 0.955
+     },
+     "ndcg": {
+      "mean": 0.938,
+      "low": 0.914,
+      "high": 0.959
+     },
+     "recall20": {
+      "mean": 0.973,
+      "low": 0.955,
+      "high": 0.99
+     }
+    },
+    "vector+rerank": {
+     "hit1": {
+      "mean": 0.867,
+      "low": 0.827,
+      "high": 0.903
+     },
+     "hit5": {
+      "mean": 0.947,
+      "low": 0.92,
+      "high": 0.97
+     },
+     "mrr": {
+      "mean": 0.901,
+      "low": 0.871,
+      "high": 0.93
+     },
+     "ndcg": {
+      "mean": 0.911,
+      "low": 0.883,
+      "high": 0.939
+     },
+     "recall20": {
+      "mean": 0.948,
+      "low": 0.922,
+      "high": 0.973
+     }
+    },
+    "hybrid+rerank": {
+     "hit1": {
+      "mean": 0.9,
+      "low": 0.867,
+      "high": 0.933
+     },
+     "hit5": {
+      "mean": 0.98,
+      "low": 0.963,
+      "high": 0.993
+     },
+     "mrr": {
+      "mean": 0.935,
+      "low": 0.911,
+      "high": 0.958
+     },
+     "ndcg": {
+      "mean": 0.946,
+      "low": 0.925,
+      "high": 0.965
+     },
+     "recall20": {
+      "mean": 0.982,
+      "low": 0.965,
+      "high": 0.995
+     }
+    }
+   },
+   "gain": [
+    {
+     "from": "keyword",
+     "to": "hybrid",
+     "mrr": -0.007,
+     "low": -0.04,
+     "high": 0.026
+    },
+    {
+     "from": "vector",
+     "to": "hybrid",
+     "mrr": 0.103,
+     "low": 0.071,
+     "high": 0.135
+    },
+    {
+     "from": "hybrid",
+     "to": "hybrid+rerank",
+     "mrr": 0.091,
+     "low": 0.06,
+     "high": 0.124
+    }
+   ]
+  }
+ },
+ "int8Overlap": 0.951,
+ "refusal": {
+  "threshold": -8.561,
+  "keptAnswerable": 0.986,
+  "refusedUnanswerable": 0.917,
+  "answerable": 69,
+  "unanswerable": 60,
+  "scores": {
+   "answerable": [
+    -7.681,
+    8.587,
+    0.321,
+    7.585,
+    -5.507,
+    7.434,
+    -4.428,
+    0.039,
+    -8.54,
+    7.56,
+    -6.996,
+    5.143,
+    6.686,
+    -0.256,
+    -4.826,
+    -4.786,
+    -5.241,
+    6.565,
+    -3.674,
+    8.809,
+    5.016,
+    7.426,
+    -1.288,
+    -3.413,
+    -4.724,
+    2.064,
+    -2.918,
+    -6.204,
+    7.974,
+    6.134,
+    -2.157,
+    -2.854,
+    7.21,
+    -3.578,
+    8.917,
+    5.492,
+    7.232,
+    6.003,
+    8.962,
+    6.212,
+    4.163,
+    -1.943,
+    -8.526,
+    6.008,
+    7.927,
+    8.494,
+    -5.224,
+    -3.236,
+    0.519,
+    7.791,
+    -4.779,
+    -10.487,
+    -4.387,
+    -2.844,
+    8.301,
+    -7.445,
+    1.193,
+    -4.629,
+    -5.809,
+    -4.305,
+    7.721,
+    7.031,
+    7.369,
+    -0.042,
+    5.772,
+    5.575,
+    3.478,
+    8.639,
+    -1.063
+   ],
+   "unanswerable": [
+    -10.737,
+    -10.972,
+    -10.171,
+    -11.091,
+    -11.161,
+    -11.119,
+    -11.096,
+    -11.058,
+    -11.135,
+    -11.153,
+    -10.888,
+    -11.28,
+    -3.576,
+    -11.276,
+    -11.135,
+    -11.133,
+    -11.157,
+    -10.672,
+    -11.098,
+    -11.2,
+    -10.289,
+    -6.792,
+    -11.058,
+    -11.189,
+    -10.988,
+    -11.055,
+    -11.02,
+    -11.012,
+    -11.141,
+    -9.734,
+    -11.116,
+    -11.094,
+    -10.975,
+    -11.191,
+    -11.061,
+    -11.124,
+    -11.262,
+    -11.137,
+    -8.299,
+    -9.753,
+    -11.259,
+    -10.908,
+    -10.664,
+    -11.166,
+    -10.732,
+    -3.3,
+    -11.362,
+    -11.061,
+    -10.09,
+    -11.117,
+    -11.052,
+    -10.788,
+    -11.04,
+    -11.031,
+    -10.548,
+    -11.119,
+    -11.166,
+    -9.52,
+    -11.272,
+    -6.712
+   ]
+  }
+ }
+}

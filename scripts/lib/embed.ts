@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
-import { EMBEDDERS, loadEmbedder } from '../../src/core/models.ts'
+import { loadEmbedder } from '../../src/core/models.ts'
+import { EMBEDDERS } from '../../src/core/models-info.ts'
 import type { Embedder } from '../../src/core/models.ts'
 
 export type EmbedderName = keyof typeof EMBEDDERS

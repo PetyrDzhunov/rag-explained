@@ -1,12 +1,10 @@
+import { DEPTH } from './settings.ts'
 import type { Bm25 } from './bm25.ts'
 import { indexText, sentences } from './chunk.ts'
 import { rrf } from './fusion.ts'
 import type { Embedder, Reranker } from './models.ts'
 import type { Chunk, Hit, Trace } from './types.ts'
 import type { VectorIndex } from './vector.ts'
-
-/** How many passages each stage hands to the next. */
-export const DEPTH = { retrieve: 50, rerank: 20, prompt: 4 }
 
 export interface Engine { chunks: Chunk[]; bm25: Bm25; vectors: VectorIndex; embedder: Embedder; reranker: Reranker }
 
