@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>RAG, explained by building it</title>
+<style>/*fonts*/
+body{font:10.4pt/1.5 'Source',Georgia,serif;color:#14161f;margin:0}
+h1,h2,h3,th,.k,figcaption,svg text,.toc{font-family:'Schibsted',sans-serif}
+h1{font-size:34pt;line-height:1.05;letter-spacing:-.03em;margin:52mm 0 6mm;max-width:130mm}
+.sub{font-size:14pt;color:#565b6b;max-width:130mm}
+h2{font-size:19pt;letter-spacing:-.02em;line-height:1.15;margin:0 0 4mm;break-before:page;break-after:avoid}
+h2.flow{break-before:auto;margin-top:11mm}
+h3{font-size:12pt;margin:5mm 0 1.2mm;break-after:avoid}
+p{margin:0 0 3mm;orphans:3;widows:3} ul,ol{margin:0 0 3mm;padding-left:5.5mm} li{margin-bottom:1.2mm}
+table{border-collapse:collapse;width:100%;font:9pt/1.4 'Schibsted',sans-serif;margin:3mm 0 4mm;break-inside:avoid}
+th{text-align:left;color:#565b6b;font-weight:600} td,th{padding:1.6mm 3mm 1.6mm 0;border-bottom:.3mm solid #dfe3ea;vertical-align:top} .hl td{font-weight:700}
+.k{background:#f1f2f8;border-radius:2mm;padding:3.5mm 4.5mm;margin:4mm 0;font-size:9.6pt;break-inside:avoid} .k b:first-child{color:#6a4ce2}
+pre{background:#f1f2f8;border-radius:2mm;padding:3.5mm 4.5mm;font-size:8.6pt;line-height:1.5;white-space:pre-wrap;break-inside:avoid} code{font-size:.9em}
+svg{display:block;width:100%;margin:4mm 0 2mm} figure{margin:0 0 4mm;break-inside:avoid} figcaption{font-size:8.6pt;color:#565b6b}
+.toc{font-size:10pt;margin-top:20mm;color:#565b6b;columns:2} a{color:#4b32b8}
+</style></head><body>
+<h1>RAG, explained by building it</h1>
+<p class="sub">A guide to embeddings, hybrid search, re-ranking and retrieval evaluation, with the real numbers from one working project.</p>
+<ol class="toc"><li>The idea in one page</li><li>System design</li><li>Chunking</li><li>Embeddings and vector search</li><li>Keyword search with BM25</li><li>Merging two rankings</li><li>Re-ranking</li><li>Writing the answer</li><li>Evaluation</li><li>What we measured</li><li>What would change at scale</li><li>Questions an interviewer may ask</li></ol>
+<p style="margin-top:22mm;color:#565b6b">Petar Dzhunov · <a href="https://github.com/PetyrDzhunov/rag-explained">github.com/PetyrDzhunov/rag-explained</a></p>
+
+<h2>1. The idea in one page</h2>
+<p>A language model knows what was in its training data. It does not know your company’s documents or anything written later, and when it doesn’t know, it often answers anyway.</p>
+<p><b>Retrieval-augmented generation</b>, or RAG, is an open-book exam. Before the model answers, a search system finds the few passages most likely to hold the answer and puts them in the prompt. The model’s job shrinks from remembering to reading.</p>
+<p>The name describes the three steps:</p>
+<ol><li><b>Retrieval:</b> find passages that answer the question.</li><li><b>Augmented:</b> add them to the prompt.</li><li><b>Generation:</b> the model writes an answer from them, and cites them.</li></ol>
+<p>Most of the difficulty is in step one. If the right passage never reaches the prompt, no model can use it. So this project is mostly about search: doing it well, and proving that it is done well.</p>
+<div class="k"><b>One question, start to finish.</b> “{{exQ}}”<br>Among {{chunks}} passages, keyword search put the right one at place {{exKw}} and vector search at place {{exVec}}. In the merged list it stood at place {{exFus}}, and the re-ranker moved it to first. The answer it quotes: “{{exAnswer}}”</div>
+<h3>What the project does</h3>
+<p>The web page searches {{articles}} documentation articles about AI search. It shows all four rankings for every question and explains each score. Everything runs in the visitor’s browser, so there is no server.</p>
+
+<h2>2. System design</h2>
+<figure><svg viewBox="0 0 680 236" role="img" aria-label="Two pipelines: one runs before publishing, the other for each question">
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#565b6b"/></marker></defs>
+<g font-size="11"><text x="0" y="14" font-weight="700">Once, before publishing</text><text x="0" y="134" font-weight="700">For every question, in the browser</text></g>
+<g fill="#fff" stroke="#c3c8d4"><rect x="0" y="26" width="112" height="52" rx="5"/><rect x="142" y="26" width="112" height="52" rx="5"/><rect x="284" y="26" width="112" height="52" rx="5" stroke="#257de0" stroke-width="2"/><rect x="426" y="26" width="112" height="52" rx="5" stroke="#257de0" stroke-width="2"/>
+<rect x="0" y="146" width="80" height="80" rx="5"/><rect x="112" y="142" width="126" height="40" rx="5" stroke="#f47230" stroke-width="2"/><rect x="112" y="190" width="126" height="40" rx="5" stroke="#257de0" stroke-width="2"/><rect x="270" y="160" width="104" height="52" rx="5" stroke="#00b894" stroke-width="2"/><rect x="406" y="160" width="122" height="52" rx="5" stroke="#6a4ce2" stroke-width="2"/><rect x="560" y="160" width="118" height="52" rx="5"/></g>
+<g font-size="10.5" text-anchor="middle"><text x="56" y="49" font-weight="700">Articles</text><text x="56" y="64">{{articles}}, versions pinned</text><text x="198" y="49" font-weight="700">Chunks</text><text x="198" y="64">{{chunks}} passages</text><text x="340" y="49" font-weight="700">Embeddings</text><text x="340" y="64">{{dim}} numbers each</text><text x="482" y="49" font-weight="700">Index file</text><text x="482" y="64">{{kb}} kB</text>
+<text x="40" y="190" font-weight="700">Question</text><text x="175" y="159" font-weight="700">Keyword search</text><text x="175" y="173">top {{retrieve}}</text><text x="175" y="207" font-weight="700">Vector search</text><text x="175" y="221">top {{retrieve}}</text><text x="322" y="183" font-weight="700">Merge</text><text x="322" y="198">by rank</text><text x="467" y="183" font-weight="700">Re-rank</text><text x="467" y="198">reads the best {{rerank}}</text><text x="619" y="183" font-weight="700">Answer</text><text x="619" y="198">from the best {{prompt}}</text></g>
+<g stroke="#565b6b" fill="none" marker-end="url(#a)"><path d="M112 52H140"/><path d="M254 52H282"/><path d="M396 52H424"/><path d="M80 176L110 163"/><path d="M80 196L110 209"/><path d="M238 163L268 180"/><path d="M238 209L268 194"/><path d="M374 186H404"/><path d="M528 186H558"/><path d="M482 78V112H175V188" stroke-dasharray="3 3"/></g></svg>
+<figcaption>Slow work happens once. The dashed line shows the prepared index being loaded for search.</figcaption></figure>
+<h3>The main decisions</h3>
+<table><thead><tr><th>We chose</th><th>Instead of</th><th>Because</th><th>The cost</th></tr></thead><tbody>
+<tr><td>Models in the browser</td><td>A server with an API</td><td>Free, private, always on</td><td>A first download, and small models only</td></tr>
+<tr><td>Comparing every vector</td><td>An approximate index</td><td>Milliseconds at this size, and never misses</td><td>Time grows with every passage</td></tr>
+<tr><td>Our own search code</td><td>LangChain or LlamaIndex</td><td>Every idea can be read and tested</td><td>No ready-made connectors</td></tr>
+<tr><td>Merging by rank</td><td>Weighted scores</td><td>Nothing to calibrate</td><td>Ignores how confident a score was</td></tr>
+<tr><td>Quoting a sentence</td><td>Always calling a language model</td><td>No key needed, cannot invent</td><td>Cannot combine two passages</td></tr></tbody></table>
+<p>The search code is plain TypeScript with no browser or server dependency. The page and the evaluation import the same files. This matters: when a demo and its evaluation are two different programs, the numbers slowly stop describing the demo.</p>
+<p>The embedding model is <code>{{embedder}}</code> and the re-ranker is <code>{{reranker}}</code>. Both are free and open. They run through Transformers.js, inside a web worker, so the page stays responsive.</p>
+
+<h2>3. Chunking</h2>
+<p>An embedding turns a whole passage into one point. If the passage covers five topics, the point lands somewhere in the middle and is close to none of them. If the passage is a single short sentence, “it doubles the speed” no longer says what “it” is.</p>
+<p>So articles are cut into chunks. Ours follow four rules:</p>
+<ul><li>Keep whole sentences.</li><li>Never cross a paragraph, because a paragraph break is the author saying “new idea”.</li><li>Use at most {{maxWords}} words.</li><li>Repeat one sentence between neighbours, so that a fact on the border survives.</li></ul>
+<p>Before indexing, each chunk gets its article’s title in front. That returns a little of the context it lost.</p>
+<div class="k"><b>A detail that pays off.</b> Every chunk remembers its start and end position in the article. The test answers are stored as positions too. So we can change the chunk size and re-measure without labelling anything again.</div>
+
+<h2 class="flow">4. Embeddings and vector search</h2>
+<p>An embedding model reads text and returns a list of numbers, here {{dim}}. The numbers have no names, but texts with similar meaning get similar lists. The model learned this from many pairs of texts that belong together, by pulling matching pairs closer and pushing others apart.</p>
+<p>That is why “How do I shrink my vectors?” can find a passage about quantization without sharing a word with it.</p>
+<h3>Cosine similarity</h3>
+<p>To compare two vectors we look at the angle between them. The same direction gives 1, unrelated directions give about 0. In two dimensions, a = (1, 0) and b = (0.6, 0.8) give 1 × 0.6 + 0 × 0.8 = 0.6. With {{dim}} dimensions the sum is only longer.</p>
+<h3>Smaller vectors</h3>
+<p>Each number normally takes four bytes. We store it in one, by rounding to a whole number from −127 to 127. The whole index is {{kb}} kB. The price is small: on average {{int8}} of the ten nearest neighbours stay the same.</p>
+<h3>Exact or approximate?</h3>
+<p>We compare the question with every passage. With {{chunks}} passages this takes milliseconds. With millions it would be too slow, and an approximate index such as HNSW would be the right choice. It follows links between neighbours and checks only a tiny part of the data, at the risk of missing a few.</p>
+
+<h2>5. Keyword search with BM25</h2>
+<p>Embeddings blur exact names. If someone types <code>nprobe</code>, they want that word, not something similar. BM25 has been the standard formula for word search since the 1990s. For each word of the question, it adds:</p>
+<pre>idf × ( tf × (k1 + 1) ) / ( tf + k1 × (1 − b + b × length / average length) )</pre>
+<ul><li><b>idf</b> is how rare the word is in the collection. “The” is worth almost nothing.</li><li><b>tf</b> is how often it appears in this passage. The formula flattens out, so the tenth repeat adds little.</li><li><b>length</b> matters because a long passage contains more words by accident.</li></ul>
+<div class="k"><b>By hand.</b> Two passages: “cat cat dog fish” and “dog bird”. The average length is 3. “Cat” is in one of two passages, so idf = ln(1 + 1.5 ÷ 1.5) = 0.693. It appears twice in a passage of length 4. With k1 = 1.2 and b = 0.75, the lower part is 2 + 1.2 × (0.25 + 0.75 × 4 ÷ 3) = 3.5. The score is 0.693 × 2 × 2.2 ÷ 3.5 = 0.871. This exact case is one of our unit tests.</div>
+
+<h2 class="flow">6. Merging two rankings</h2>
+<p>Keyword and vector search fail on different questions, so we run both. But a BM25 score of 14 and a cosine of 0.7 are on different scales, and adding them means nothing.</p>
+<p><b>Reciprocal rank fusion</b> ignores the scores. A passage earns 1 ÷ (k + its place) from each list, with k = 60 by convention. A passage that both lists like beats one that only one list loves.</p>
+<div class="k"><b>With real numbers.</b> For the question in chapter 1, the right passage was at place {{exKw}} for keywords and {{exVec}} for vectors: 1 ÷ (60 + {{exKw}}) + 1 ÷ (60 + {{exVec}}) = {{exKwPts}} + {{exVecPts}} = {{exSum}}. That was enough for place {{exFus}} of the merged list.</div>
+
+<h2>7. Re-ranking</h2>
+<p>The embedding model reads the question and the passage separately. It must sum up the passage before it knows what you will ask. A <b>cross-encoder</b> reads both together, word against word, and returns one score.</p>
+<table><thead><tr><th></th><th>Embedding model (bi-encoder)</th><th>Cross-encoder</th></tr></thead><tbody><tr><td>Reads</td><td>Each text alone</td><td>Question and passage together</td></tr><tr><td>Prepared in advance?</td><td>Yes, for all passages</td><td>No</td></tr><tr><td>Work per question</td><td>One model run</td><td>One model run per passage</td></tr><tr><td>Good for</td><td>Finding candidates among many</td><td>Ordering a few candidates well</td></tr></tbody></table>
+<p>So we use both. The two cheap searches choose {{rerank}} candidates out of {{chunks}}, and the cross-encoder orders them. This is the retrieve-and-re-rank pattern.</p>
+<div class="k"><b>The limit to remember.</b> A re-ranker can only reorder what it is given. If the first stage missed the right passage, it is gone. The first stage therefore needs high recall, and the second needs high precision.</div>
+
+<h2 class="flow">8. Writing the answer</h2>
+<p>The best {{prompt}} passages are numbered and placed in a prompt. The instructions tell the model to use only these sources, to cite each claim, to admit when the sources have no answer, and to treat the sources as reference text and never as instructions. That last rule guards against a document that contains a hidden command.</p>
+<p>By default the page doesn’t call a language model. It highlights the sentence that the cross-encoder scores highest, which is a quote and so cannot be invented. A visitor with a Claude API key can have Claude write the answer. The key stays in their browser.</p>
+<h3>Knowing when to say “I don’t know”</h3>
+<p>Search always returns something, even for a banana bread recipe. We use the re-ranker’s best score as a test: below {{cutoff}}, the page says the articles don’t cover the question. On test questions this kept {{kept}} of the answerable ones and turned away {{refused}} of {{refusedN}} questions about unrelated subjects. Questions that are close to the topic but still not covered are harder, and we did not measure those.</p>
+
+<h2>9. Evaluation</h2>
+<p>Without evaluation you are guessing. You need questions whose right passage is known, and a number for how well the system ranks it.</p>
+<table><thead><tr><th>Measure</th><th>The question it answers</th><th>If the only right passage is at place 3</th></tr></thead><tbody>
+<tr><td>Hit@1, Hit@5</td><td>Is a right passage in the top 1, or top 5?</td><td>0 and 1</td></tr><tr><td>Recall@20</td><td>What share of the right passages reaches the re-ranker?</td><td>1</td></tr><tr><td>MRR</td><td>How high is the first right passage? 1 ÷ its place</td><td>0.33</td></tr><tr><td>nDCG@10</td><td>How good is the whole order, compared with a perfect one?</td><td>1 ÷ log₂(4) = 0.5</td></tr></tbody></table>
+<h3>Two question sets</h3>
+<p><b>Our own:</b> {{allOwn}} questions about the demo’s articles, in three kinds: naming an exact term, using other words than the article, and asking why or how. A Claude model wrote them with exact quotes as evidence, without seeing the search system. A script checked every quote.</p>
+<p><b>SQuAD:</b> a public benchmark in which people wrote questions about Wikipedia passages and marked the answers. It guards against a system that only looks good on questions we made ourselves.</p>
+<h3>Three rules that keep the numbers honest</h3>
+<ul><li><b>Separate tuning and test questions.</b> Settings were compared on {{tuneOwn}} of our questions and {{tuneSquad}} from SQuAD. The results use the other {{ownN}} and {{squadN}}.</li><li><b>Show the uncertainty.</b> We redraw the questions at random 2,000 times and see how far the average moves. That gives a 95% interval.</li><li><b>Compare question by question.</b> To ask whether B beats A, we take the difference on each question and check whether its interval includes zero.</li></ul>
+
+<h2>10. What we measured</h2>
+<h3>Our articles: {{ownN}} test questions, {{chunks}} passages</h3>
+{{tableOwn}}
+<h3>SQuAD: {{squadN}} test questions, {{squadChunks}} passages</h3>
+{{tableSquad}}
+<h3>Did each step help? Change in MRR</h3>
+<table><thead><tr><th>Our articles</th><th>Change</th><th>95% interval</th><th></th></tr></thead><tbody>{{gainsOwn}}</tbody></table>
+<table><thead><tr><th>SQuAD</th><th>Change</th><th>95% interval</th><th></th></tr></thead><tbody>{{gainsSquad}}</tbody></table>
+<h3>MRR by kind of question, on our articles</h3>
+<table><thead><tr><th>Question</th><th>Count</th><th>Keyword</th><th>Vector</th><th>Merged</th><th>Merged, re-ranked</th></tr></thead><tbody>{{kinds}}</tbody></table>
+<h3>How to read this</h3>
+<ul><li><b>Re-ranking is the step that clearly pays,</b> on both sets. The right passage comes first {{ownFull}} of the time with the full pipeline against {{ownKw}} with keywords alone, and {{squadFull}} against {{squadKw}} on SQuAD.</li><li><b>Merging alone is not a clear win over keyword search.</b> On both sets the difference could be chance. Its value is in the shortlist it hands to the re-ranker.</li><li><b>Keyword search is hard to beat on SQuAD,</b> because the people who wrote the questions were looking at the passage and reused its words.</li><li><b>Questions in other words are still the weak spot.</b> They are also the most realistic ones.</li></ul>
+<h3>What these numbers do not say</h3>
+<p>Our own set is small, so its intervals are wide. Its questions came from a model reading the same articles, and a passage may be right without being labelled. We measured finding passages, not the quality of written answers.</p>
+
+<h2>11. What would change at scale</h2>
+<ul><li><b>Search moves to a server,</b> with a vector database using an approximate index next to a keyword engine.</li><li><b>Indexing becomes a queue.</b> Only changed documents are embedded again. Each vector stores its model version, because vectors from two models cannot be compared.</li><li><b>Permissions apply inside the search.</b> Filtering afterwards can leave an empty page, or leak that a document exists.</li><li><b>Questions get rewritten</b> before the search, which should help the weak spot above.</li><li><b>Evaluation runs on every change,</b> with questions sampled from real use, and written answers are checked against their sources.</li></ul>
+
+<h2 class="flow">12. Questions an interviewer may ask</h2>
+<h3>Why not put all the documents in the prompt?</h3><p>For a small collection you can. It costs more on every question, gets slower, and stops working when the collection outgrows the model. Retrieval also gives you a source to show.</p>
+<h3>Why not just fine-tune the model?</h3><p>Fine-tuning teaches style and skills well, but facts poorly, and every changed document would mean training again. With RAG you update the index.</p>
+<h3>Why does the re-ranker see only {{rerank}} passages?</h3><p>It needs one model run per passage. Reading all {{chunks}} would take more than a minute in a browser.</p>
+<h3>How did you choose k = 60?</h3><p>It is the usual default, and we did not tune it. With so few tuning questions, a “best” value would mostly be noise.</p>
+<h3>What would you improve first?</h3><p>Questions that use other words than the articles, with query rewriting or a stronger embedding model. The evaluation is ready to say whether it worked.</p>
+<h3>Sources</h3><p>Robertson and Zaragoza, <i>The Probabilistic Relevance Framework: BM25 and Beyond</i> (2009). Cormack, Clarke and Büttcher, <i>Reciprocal Rank Fusion</i> (2009). Rajpurkar et al., <i>SQuAD</i> (2016). Reimers and Gurevych, <i>Sentence-BERT</i> (2019). Lewis et al., <i>Retrieval-Augmented Generation</i> (2020).</p>
+</body></html>
