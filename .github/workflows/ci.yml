@@ -15,3 +15,6 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      # Asks real questions with the real models, downloaded the same way a visitor gets them.
+      - run: npm run test:e2e
