@@ -2,7 +2,7 @@
 
 Ask a question and watch how a retrieval-augmented generation (RAG) system finds the answer: keyword search, vector embeddings, fusion, re-ranking and the final prompt, with every score explained. It all runs in your browser, with no server and no API key.
 
-**[PDF guide](public/rag-explained-guide.pdf)** · [System design](docs/system-design.md) · [Data and licences](data/README.md)
+**[Open the live demo](https://rag-explained-lxuz.onrender.com/)** · **[PDF guide](public/rag-explained-guide.pdf)** · [System design](docs/system-design.md) · [Data and licences](data/README.md)
 
 ![One question followed through keyword search, vector search, merging and re-ranking](docs/screenshot.png)
 
